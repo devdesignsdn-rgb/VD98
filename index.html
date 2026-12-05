@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Devaiah — Design &amp; Motion</title>
+<meta name="description" content="Vishal Devaiah, UI/UX designer and video editor in Bengaluru. Case studies in brand identity, packaging and app design, plus motion explainers about everyday tech.">
+<meta property="og:title" content="Vishal Devaiah — Design &amp; Motion">
+<meta property="og:description" content="UI/UX design, brand identity and motion explainers.">
+<meta property="og:image" content="assets/cs_saanjh.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  /* One dark "explainer" world, same type system as the case studies:
+     Bricolage Grotesque for headings, Instrument Serif italic for one accent per heading,
+     Inter Tight for reading, JetBrains Mono for labels. Gold marks one thing per section. */
+  :root {
+    --bg: #070b14;
+    --bg-lift: #13203a;
+    --line: rgba(244, 236, 221, 0.12);
+    --line-strong: rgba(244, 236, 221, 0.26);
+    --fg: #f4ecdd;
+    --muted: #b0a794;
+    --gold: #f5c84c;
+    --gold-ink: #0b1220;
+    --display: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --body: "Inter Tight", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --gutter: clamp(20px, 4vw, 40px);
+    --section: clamp(72px, 10vw, 120px);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--bg-lift) 0%, var(--bg) 70%) fixed, var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  img { display: block; }
+
+  /* type scale */
+  .label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; font-variation-settings: "opsz" 96; }
+  h1 { font-size: clamp(2.75rem, 6.2vw, 5.25rem); line-height: 0.98; letter-spacing: -0.035em; }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.02; letter-spacing: -0.03em; }
+  h3 { font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; }
+  h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--gold); }
+  p { margin: 0; max-width: 60ch; }
+  .lead { font-size: 1.1875rem; color: var(--muted); }
+
+  /* buttons: one size, two weights */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 0 22px;
+    font-family: var(--body); font-size: 0.98rem; font-weight: 600;
+    border-radius: 999px; border: 1px solid var(--line-strong);
+    background: transparent; color: var(--fg);
+    text-decoration: none; cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .btn:hover { border-color: var(--fg); }
+  .btn.primary { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+  .btn.primary:hover { background: #f8d470; }
+
+  /* top bar */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 11, 20, 0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 68px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; text-decoration: none; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .top nav { display: flex; align-items: center; gap: 28px; }
+  .top nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .top nav a:hover { color: var(--fg); }
+  .top nav a.btn { color: var(--gold-ink); min-height: 38px; padding: 0 16px; font-size: 0.9rem; }
+
+  /* hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+    padding-block: clamp(48px, 8vw, 96px) var(--section);
+  }
+  .hero-copy { display: grid; gap: 28px; min-width: 0; }
+  .hero-copy .label { color: var(--fg); display: flex; align-items: center; gap: 10px; }
+  .hero-copy .label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+  .chip {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .hero-media { display: grid; justify-items: center; gap: 16px; min-width: 0; }
+  .phone {
+    width: min(300px, 100%);
+    aspect-ratio: 9 / 16;
+    border-radius: 44px;
+    padding: 8px;
+    background: linear-gradient(145deg, #4a5262, #161a22 60%, #2b313c);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 36px; display: block; background: var(--bg); }
+  .sound { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }
+
+  /* sections */
+  section { padding-block: var(--section); border-top: 1px solid var(--line); }
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 16px 64px;
+    align-items: end;
+    margin-bottom: clamp(36px, 5vw, 56px);
+  }
+  .section-head > div { display: grid; gap: 16px; }
+  .section-head .label b { color: var(--gold); font-weight: 600; margin-right: 10px; }
+  .section-head p { color: var(--muted); }
+
+  /* featured explainer */
+  .meta {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 40px; border-block: 1px solid var(--line);
+  }
+  .meta div { padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+  .meta div:first-child { border-left: 0; padding-left: 0; }
+  .meta dt { order: 2; color: var(--muted); font-size: 0.88rem; }
+  .meta dd { order: 1; margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .shot { display: grid; gap: 10px; align-content: start; min-width: 0; margin: 0; }
+  .shot img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 4px; }
+  .shot .label { color: var(--gold); letter-spacing: 0.1em; }
+  .shot p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  .roles strong { color: var(--fg); font-weight: 600; }
+
+  /* project cards (case studies + Behance) */
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .projects a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; min-width: 0; }
+  .projects .thumb { display: block; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line); margin-bottom: 12px; transition: border-color .2s ease; }
+  .projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .projects a:hover .thumb { border-color: var(--gold); }
+  @media (prefers-reduced-motion: no-preference) { .projects a:hover img { transform: scale(1.035); } }
+  .p-title { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.015em; display: flex; justify-content: space-between; gap: 12px; }
+  .p-title::after { content: "↗"; color: var(--muted); font-weight: 400; transition: color .2s ease; }
+  .projects a:hover .p-title::after { color: var(--gold); }
+  .p-kind { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+  .projects.cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .projects.cases img { aspect-ratio: 808 / 632; }
+  .projects.cases .p-title { font-size: 1.4rem; }
+  .projects.cases .p-title::after { content: "→"; }
+  .p-tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+  /* process */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { border-top: 1px solid var(--line-strong); padding-top: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; }
+  .steps p { color: var(--muted); font-size: 0.95rem; }
+  .steps code { font-family: var(--mono); font-size: 0.85em; color: var(--fg); }
+
+  /* visual system */
+  .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .kit-item { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 18px; align-content: start; min-width: 0; background: rgba(255, 255, 255, 0.02); }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatch { display: grid; gap: 6px; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+  .swatch i { width: 48px; height: 48px; border-radius: 12px; display: block; border: 1px solid var(--line); }
+  .type-spec { display: grid; gap: 6px; }
+  .type-spec .d { font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .type-spec .m { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; }
+  .caption-demo { font-family: var(--display); font-weight: 700; font-size: 1.35rem; display: flex; flex-wrap: wrap; gap: 6px; }
+  .caption-demo span { padding: 2px 8px; border-radius: 8px; }
+  .caption-demo span.on { background: var(--gold); color: var(--gold-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .caption-demo span { animation: word 3.2s infinite; animation-delay: calc(var(--i) * 0.8s); }
+    @keyframes word { 0%, 24% { background: var(--gold); color: var(--gold-ink); } 25%, 100% { background: transparent; color: var(--fg); } }
+  }
+  .ideas-title { margin-top: 64px; }
+  .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 20px 0 0; }
+  .ideas li { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 6px; min-width: 0; font-weight: 500; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; }
+  .facts { margin: 0; display: grid; align-content: start; }
+  .facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 24px; border-top: 1px solid var(--line); padding-block: 18px; }
+  .facts > div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { padding-top: 4px; }
+  .facts dd { grid-column: 2; margin: 0; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .facts dd.note { display: block; color: var(--muted); font-weight: 400; font-size: 0.92rem; margin-bottom: 8px; }
+  .facts dd span { font-family: var(--mono); color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .skills { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-content: start; }
+  .skills ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .skills li { padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+  .skills ul + .label { display: block; margin-top: 32px; }
+  .skills .ai { grid-column: 1 / -1; }
+  .skills .ai ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  @media (max-width: 560px) { .skills .ai ul { grid-template-columns: minmax(0, 1fr); } }
+
+  /* contact */
+  .contact { display: grid; gap: 28px; justify-items: start; }
+  .contact h2 { font-size: clamp(2.4rem, 5.4vw, 4.25rem); max-width: 18ch; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .handle { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); user-select: all; overflow-wrap: anywhere; margin-left: 8px; }
+  footer { padding-block: 32px 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects, .projects.cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit, .ideas { grid-template-columns: minmax(0, 1fr); }
+    .about { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meta div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .top nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects, .projects.cases, .steps, .skills { grid-template-columns: minmax(0, 1fr); }
+    .facts > div { grid-template-columns: minmax(0, 1fr); }
+    .facts dd { grid-column: 1; }
+    .brand span { display: none; }
+    .handle { margin-left: 0; }
+  }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Vishal Devaiah <span>· Design &amp; Motion</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Explainer</a>
+      <a href="#mywork">My Work</a>
+      <a href="#design">Design</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="btn primary" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="label">Video editor &amp; visual designer · Bengaluru</span>
+        <h1>I design interfaces, and explainers that show <em>how tech works.</em></h1>
+        <p class="lead">I'm Vishal Devaiah, a UI/UX designer and in-house video editor. I research, wireframe and prototype product screens, and I script, design and animate vertical explainers about everyday technology: the payment you just made, the OTP on your phone, the traffic on your map.</p>
+        <div class="actions">
+          <a class="btn primary" href="#mywork">See case studies →</a>
+          <a class="btn" href="#work">Watch the explainer</a>
+        </div>
+        <div class="chips" aria-label="Formats and tools">
+          <span class="chip">UI/UX</span>
+          <span class="chip">Prototyping</span>
+          <span class="chip">Brand identity</span>
+          <span class="chip">Motion design</span>
+          <span class="chip">9:16 · 30fps</span>
+          <span class="chip">3D</span>
+          <span class="chip">Remotion</span>
+          <span class="chip">Figma</span>
+          <span class="chip">AI workflows</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="phone">
+          <video id="reel" src="assets/upi-explainer.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline aria-label="Episode 001: How UPI knows your money arrived"></video>
+        </div>
+        <button class="btn sound" id="sound" type="button" aria-pressed="false">▶ Play with sound</button>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>01</b>Featured explainer · Kaise Chalta Hai 001</span>
+          <h2>How UPI knows your <em>money arrived</em></h2>
+        </div>
+        <p>A 30-second vertical explainer that follows ₹500 from a tap on your phone to a notification on Rahul's, in the two seconds it takes.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>runtime</dt><dd>29.5 s</dd></div>
+        <div><dt>vertical, 30fps</dt><dd>1080×1920</dd></div>
+        <div><dt>scenes</dt><dd>4</dd></div>
+        <div><dt>words, captioned live</dt><dd>70</dd></div>
+      </dl>
+      <div class="board">
+        <figure class="shot">
+          <img src="assets/upi_1_6.jpg" alt="Hook frame: the question in bold type above a spinning 3D rupee coin" loading="lazy">
+          <span class="label">0:00 · Hook</span>
+          <p>The question lands word by word over a spinning 3D ₹ coin.</p>
+        </figure>
+        <figure class="shot">
+          <img src="assets/upi_6.jpg" alt="A phone payment screen paying Rahul Sharma 500 rupees" loading="lazy">
+          <span class="label">0:04 · Tap pay</span>
+          <p>A real-looking pay screen, a fingertip tap, then a spinner.</p>
+        </figure>
+        <figure class="shot">
+          <img src="assets/upi_11.jpg" alt="A light travelling from the phone down to a 3D server rack" loading="lazy">
+          <span class="label">0:11 · Signal</span>
+          <p>The payment becomes light and lands on a 3D bank server.</p>
+        </figure>
+        <figure class="shot">
+          <img src="assets/upi_18.jpg" alt="A dotted globe with a gold route through four stops" loading="lazy">
+          <span class="label">0:18 · Route</span>
+          <p>You, your bank, the NPCI switch, Rahul: four hops on a lit globe.</p>
+        </figure>
+        <figure class="shot">
+          <img src="assets/upi_27.jpg" alt="Two phones: payment successful, and 500 rupees credited" loading="lazy">
+          <span class="label">0:27 · Payoff</span>
+          <p>Your "Paid" screen beside Rahul's "₹500 credited" notification.</p>
+        </figure>
+      </div>
+      <div class="roles">
+        <span><strong>Script</strong> · me</span>
+        <span><strong>Design &amp; motion</strong> · me</span>
+        <span><strong>3D</strong> · me</span>
+        <span><strong>Voice</strong> · AI voice, timed with Whisper</span>
+      </div>
+    </section>
+
+    <section id="mywork">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>02</b>My Work · Case studies</span>
+          <h2>Three projects, <em>start to finish.</em></h2>
+        </div>
+        <p>Self-initiated concept projects: brief, research, sketches, working board and final design. I set the idea, art direction and every design call; AI tools generated the product photos and helped build the pages, and each project says so. Each opens on Behance.</p>
+      </div>
+      <ul class="projects cases">
+        <li><a href="https://www.behance.net/gallery/259498921/SAANJH-Eyewear-Brand-Identity" target="_blank" rel="noopener"><span class="thumb"><img src="assets/cs_saanjh.jpg" alt="SAANJH sunglasses cover: plum round frames with dusk-coloured lenses" loading="lazy"></span><span class="p-tag">Brand identity</span><span class="p-title">SAANJH Eyewear</span><span class="p-kind">Naming, logo, colour, packaging and campaign art direction for a sunglass label.</span></a></li>
+        <li><a href="case-studies/ghoont-tea/index.html"><span class="thumb"><img src="assets/cs_ghoont.jpg" alt="GHOONT chai cover: masala chai cartons in three blend colours" loading="lazy"></span><span class="p-tag">Packaging</span><span class="p-title">GHOONT Chai Co.</span><span class="p-kind">A three-blend carton range with a Hindi-first wordmark and a strength meter.</span></a></li>
+        <li><a href="case-studies/gamla-app/index.html"><span class="thumb"><img src="assets/cs_gamla.jpg" alt="GAMLA cover: plant shop app screens" loading="lazy"></span><span class="p-tag">UX/UI</span><span class="p-title">GAMLA</span><span class="p-kind">A plant shop app that asks about your light before showing the catalogue.</span></a></li>
+      </ul>
+    </section>
+
+    <section id="design">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>03</b>Product &amp; visual design · Behance</span>
+          <h2>More <em>design work</em></h2>
+        </div>
+        <p>UX case studies, app redesigns, websites and illustration. Each project opens on Behance.</p>
+      </div>
+      <ul class="projects">
+        <li><a href="https://www.behance.net/gallery/235254263/IRCTC-RE-design" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_irctc.jpg" alt="IRCTC app redesign cover with a phone and a train" loading="lazy"></span><span class="p-title">IRCTC Re-design</span><span class="p-kind">UX case study</span></a></li>
+        <li><a href="https://www.behance.net/gallery/230626667/SaaS-Dashboard-Analytics-Admin-Portal-Design" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_hrflow.jpg" alt="HRFlow HRMS dashboard on a tablet" loading="lazy"></span><span class="p-title">HRFlow</span><span class="p-kind">SaaS dashboard &amp; admin portal</span></a></li>
+        <li><a href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_tracker.jpg" alt="Tracker landing page with a black wearable device" loading="lazy"></span><span class="p-title">Tracker</span><span class="p-kind">Product landing page</span></a></li>
+        <li><a href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_dailygoods.jpg" alt="DailyGoods furniture website with an armchair" loading="lazy"></span><span class="p-title">DailyGoods</span><span class="p-kind">Furniture store website</span></a></li>
+        <li><a href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_mobile.jpg" alt="Three phones showing app screens on purple" loading="lazy"></span><span class="p-title">Mobile app screens</span><span class="p-kind">App UI</span></a></li>
+        <li><a href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_study.jpg" alt="Study help app home screen with popular searches" loading="lazy"></span><span class="p-title">Study help app</span><span class="p-kind">App UI</span></a></li>
+        <li><a href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_illustration.jpg" alt="3D illustration of a person reading at a desk" loading="lazy"></span><span class="p-title">Study desk</span><span class="p-kind">3D illustration</span></a></li>
+        <li><a href="https://www.behance.net/gallery/257581201/Dussehra-Flyer" target="_blank" rel="noopener"><span class="thumb"><img src="assets/be_figures.jpg" alt="Dussehra flyer with colourful festive wooden dolls" loading="lazy"></span><span class="p-title">Dussehra Flyer</span><span class="p-kind">Festival creative</span></a></li>
+      </ul>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>04</b>Process</span>
+          <h2>From a question to a <em>finished edit</em></h2>
+        </div>
+        <p>Every explainer runs through the same four steps, so each new topic starts from a working pipeline.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Script</h3><p>One question, answered in under 30 seconds, written to be heard rather than read.</p></li>
+        <li><h3>Voice</h3><p>A voiceover generated from the script, levelled to platform loudness.</p></li>
+        <li><h3>Timing</h3><p>Every spoken word gets a timestamp, so cuts and captions land on the syllable.</p></li>
+        <li><h3>Motion</h3><p>Scenes built in code with <code>Remotion</code> and <code>three.js</code>, rendered at 30fps.</p></li>
+      </ol>
+    </section>
+
+    <section id="toolkit">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>05</b>Visual system</span>
+          <h2>One look for <em>the whole series</em></h2>
+        </div>
+        <p>Every episode reuses the same palette, type and parts, so a new topic starts from a finished look.</p>
+      </div>
+      <div class="kit">
+        <div class="kit-item">
+          <span class="label">Palette</span>
+          <div class="swatches">
+            <span class="swatch"><i style="background:#070b14"></i>Night</span>
+            <span class="swatch"><i style="background:#13203a"></i>Deep</span>
+            <span class="swatch"><i style="background:#f5c84c"></i>Signal</span>
+            <span class="swatch"><i style="background:#22c55e"></i>Success</span>
+            <span class="swatch"><i style="background:#2563eb"></i>Action</span>
+          </div>
+        </div>
+        <div class="kit-item">
+          <span class="label">Type</span>
+          <div class="type-spec">
+            <span class="d">Four hops, two seconds</span>
+            <span class="m">KAISE CHALTA HAI · 001</span>
+          </div>
+        </div>
+        <div class="kit-item">
+          <span class="label">Live captions</span>
+          <div class="caption-demo" aria-label="Caption example: in about 0.2 seconds">
+            <span style="--i:0">in</span><span style="--i:1">about</span><span class="on" style="--i:2">0.2</span><span style="--i:3">seconds.</span>
+          </div>
+        </div>
+      </div>
+      <h3 class="ideas-title" id="next">Next episodes</h3>
+      <ul class="ideas">
+        <li><span class="label">Idea</span>How FASTag charges a toll without you stopping</li>
+        <li><span class="label">Idea</span>How an OTP reaches your phone in seconds</li>
+        <li><span class="label">Idea</span>How Swiggy knows your rider's ETA</li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <span class="label"><b>06</b>About</span>
+          <h2>A designer who <em>also edits</em></h2>
+        </div>
+        <p>In-house video editor and UI/UX designer with a computer applications degree. Alongside video, I design emailers and WhatsApp creatives and help the team on shoots. I work in English and Hindi.</p>
+      </div>
+      <div class="about">
+        <dl class="facts">
+          <div>
+            <dt class="label">Experience</dt>
+            <dd>In-house video editor<span>Current</span></dd>
+            <dd class="note">Edits the brand's videos, designs email campaigns and WhatsApp creatives in Illustrator and Figma, and supports the team on shoots.</dd>
+            <dd>Concentrix Daksh Pvt. Ltd.<span>Earlier</span></dd>
+          </div>
+          <div><dt class="label">Certification</dt><dd>UI/UX Design, MyCaptain UI/UX Program<span>June 2023</span></dd></div>
+          <div><dt class="label">Award</dt><dd>Mobile Application Designer Award<span>2024</span></dd></div>
+          <div><dt class="label">Education</dt><dd>Bachelor of Computer Applications</dd></div>
+        </dl>
+        <div class="skills">
+          <div>
+            <span class="label">Design skills</span>
+            <ul>
+              <li>User research and analysis</li>
+              <li>Wireframing and prototyping</li>
+              <li>Visual design</li>
+              <li>Interaction design</li>
+              <li>Information architecture</li>
+              <li>Usability testing</li>
+              <li>Basic coding</li>
+            </ul>
+          </div>
+          <div>
+            <span class="label">Video skills</span>
+            <ul>
+              <li>Scripting for short-form</li>
+              <li>Motion design</li>
+              <li>3D illustration</li>
+              <li>Voiceover and caption timing</li>
+              <li>Vertical 9:16 editing</li>
+              <li>Shoot support</li>
+            </ul>
+            <span class="label">Brand design</span>
+            <ul>
+              <li>Email campaigns</li>
+              <li>WhatsApp creatives</li>
+              <li>Illustrator and Figma</li>
+            </ul>
+          </div>
+          <div class="ai">
+            <span class="label">AI workflows &amp; automation</span>
+            <ul>
+              <li>Automated video pipeline: script → AI voice → Whisper timing → Remotion render</li>
+              <li>Directing AI coding agents (Claude Code) from brief to live site</li>
+              <li>AI image generation with my own art direction</li>
+              <li>Reviewing and correcting AI output before it ships</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <span class="label">Contact</span>
+        <h2>Have a question that needs a <em>30‑second answer?</em></h2>
+        <div class="contact-row">
+          <a class="btn primary" href="https://www.linkedin.com/in/vishaldevaiah/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+          <a class="btn" href="https://www.behance.net/devdesignsdn" target="_blank" rel="noopener">Behance ↗</a>
+          <button class="btn" id="copy" type="button">Copy LinkedIn link</button>
+          <span class="handle" id="handle">linkedin.com/in/vishaldevaiah</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Designed and built by Vishal Devaiah.</span><span>Explainer visuals rendered with Remotion.</span></footer>
+</div>
+
+<script>
+  const reel = document.getElementById("reel");
+  const sound = document.getElementById("sound");
+  sound.addEventListener("click", () => {
+    const on = reel.muted;
+    reel.muted = !on;
+    if (on) { reel.currentTime = 0; reel.play().catch(() => {}); }
+    sound.textContent = on ? "■ Mute" : "▶ Play with sound";
+    sound.setAttribute("aria-pressed", String(on));
+  });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { reel.removeAttribute("autoplay"); reel.pause(); }
+
+  const copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", () => {
+    const text = "https://www.linkedin.com/in/vishaldevaiah/";
+    const done = () => { copyBtn.textContent = "Copied"; setTimeout(() => (copyBtn.textContent = "Copy LinkedIn link"), 1500); };
+    try {
+      navigator.clipboard.writeText(text).then(done, () => selectHandle());
+    } catch (e) { selectHandle(); }
+  });
+  function selectHandle() {
+    const r = document.createRange();
+    r.selectNodeContents(document.getElementById("handle"));
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    copyBtn.textContent = "Selected, press Ctrl+C";
+  }
+</script>
+</html>

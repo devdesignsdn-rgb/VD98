@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHOONT Chai Co. — Packaging design case study · Vishal Devaiah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=DM+Serif+Display:ital@0;1&family=Tiro+Devanagari+Hindi&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="../_shared/panels.css">
+<style>
+  /* GHOONT — brand colours: three blend colours on chai-cream, dark tea ink. */
+  :root {
+    --cream: #F4EBDD; --cream-2: #EADCC6; --ink: #231510; --kadak: #9E2A2B; --elaichi: #4F7A3A; --adrak: #D99A1E; --milk: #C89F7A; --clay: #B5683F;
+    --brand-serif: "DM Serif Display", Georgia, serif; --deva: "Tiro Devanagari Hindi", serif;
+    --progress: var(--adrak);
+  }
+  .dark { --bg: var(--ink); --fg: var(--cream); --accent: var(--adrak); --muted: rgba(244,235,221,.62); --line: rgba(244,235,221,.14); --line-strong: rgba(244,235,221,.32); --card: rgba(255,255,255,.03); }
+  .light { --bg: var(--cream); --fg: var(--ink); --accent: var(--kadak); --muted: rgba(35,21,16,.62); --line: rgba(35,21,16,.14); --line-strong: rgba(35,21,16,.3); --card: rgba(255,255,255,.5); }
+  .brick { --bg: var(--kadak); --fg: var(--cream); --accent: #F6C66B; --muted: rgba(244,235,221,.7); --line: rgba(244,235,221,.2); --line-strong: rgba(244,235,221,.4); --card: rgba(0,0,0,.08); }
+
+  #cover { background: radial-gradient(90% 90% at 50% 100%, #3A2219 0%, var(--ink) 70%); }
+  #cover .boxes { position: absolute; left: 40px; right: 40px; top: 70px; }
+  #cover .big { position: absolute; left: 40px; bottom: 30px; font-family: var(--cs-display); font-weight: 800; font-size: 140px; line-height: .8; letter-spacing: -0.045em; color: var(--cream); }
+  #cover .it { position: absolute; right: 44px; bottom: 44px; font-family: var(--cs-serif); font-style: italic; font-size: 34px; line-height: 1; text-align: right; color: var(--adrak); }
+  #cover .t { position: absolute; left: 44px; top: 34px; } #cover .t2 { position: absolute; right: 44px; top: 34px; }
+
+  #hero { height: 1080px; background: radial-gradient(70% 70% at 50% 100%, #4A2C1F 0%, var(--ink) 75%); }
+  #hero .top { position: absolute; left: 110px; right: 110px; top: 64px; display: flex; justify-content: space-between; }
+  #hero h1 { position: absolute; left: 100px; top: 140px; color: var(--cream); }
+  #hero .it { position: absolute; right: 110px; top: 180px; text-align: right; font-size: 58px; line-height: 1; color: var(--adrak); }
+  #hero .deva { position: absolute; right: 110px; top: 330px; font-family: var(--deva); font-size: 40px; color: rgba(244,235,221,.4); }
+  #hero .stage { position: absolute; left: 110px; right: 110px; top: 380px; height: 470px; }
+  #hero .glance { position: absolute; left: 110px; right: 110px; bottom: 70px; }
+  .steam path { fill: none; stroke: rgba(244,235,221,.35); stroke-width: 3; stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) { .steam path { animation: rise 4s ease-in-out infinite; } .steam path:nth-child(2) { animation-delay: 1.3s; } .steam path:nth-child(3) { animation-delay: 2.6s; } }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(20px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+  html.export .steam path { animation: none; opacity: .8; }
+
+  #overview { height: 980px; }
+  #process { height: 820px; }
+  #process .proc { margin-top: 90px; }
+
+  #mood { height: 1400px; }
+  .mb { position: relative; height: 900px; margin-top: 60px; }
+  .mb > * { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+  .mb .cap { position: absolute; left: 16px; bottom: 14px; font-family: var(--cs-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  .mb .ink { color: var(--ink); text-shadow: none; }
+
+  #board { height: 1400px; }
+  #board .board { height: 900px; margin-top: 60px; }
+
+  #dieline { height: 1260px; }
+  .die-wrap { margin-top: 60px; background: #fff; border-radius: 28px; padding: 40px; position: relative; border: 1px solid var(--line); }
+  .legend { display: flex; gap: 30px; font-family: var(--cs-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 24px; }
+  .legend i { display: inline-block; width: 34px; height: 0; border-top: 2px solid #231510; vertical-align: middle; margin-right: 10px; }
+  .legend i.f { border-top: 2px dashed #D9534F; } .legend i.g { border-top: 2px dotted #4F7A3A; }
+
+  #anatomy { height: 1220px; }
+  .anat { display: grid; grid-template-columns: 520px 1fr; gap: 60px; margin-top: 60px; align-items: center; }
+  .callouts { display: grid; gap: 22px; }
+  .callouts li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .callouts .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--cream); display: grid; place-items: center; font-family: var(--cs-mono); font-size: 13px; }
+  .callouts b { font-family: var(--cs-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; display: block; margin-bottom: 4px; }
+
+  #range { height: 1060px; }
+  .range { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+  .rc { border-radius: 30px; padding: 30px; display: grid; gap: 20px; color: var(--cream); position: relative; overflow: hidden; }
+  .rc .nm { font-family: var(--brand-serif); font-size: 40px; line-height: 1; }
+  .rc .notes { font-family: var(--cs-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .rc .meter { display: flex; gap: 6px; align-items: center; font-family: var(--cs-mono); font-size: 12px; letter-spacing: .1em; }
+
+  .rc .stage { height: 384px; border-radius: 20px; background-color: #FBF6EC; background-image: linear-gradient(rgba(156,143,132,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(156,143,132,.09) 1px, transparent 1px); background-size: 18px 18px; }
+  .sk { overflow: visible; display: block; }
+  .sk .hand { font-family: "Caveat", cursive; font-weight: 600; }
+  .sk .wsh { opacity: 0; transition: opacity 1.4s ease 1.3s; }
+  .sk.in .wsh { opacity: 1; }
+  html.export .sk .wsh { transition: none; }
+  @media (prefers-reduced-motion: reduce) { html:not(.force-motion) .sk .wsh { opacity: 1; transition: none; } }
+  .tile.paper { background-color: #F6EEDF; background-image: linear-gradient(rgba(156,143,132,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(156,143,132,.1) 1px, transparent 1px); background-size: 20px 20px; color: var(--ink); }
+  .tile.paper .sk { position: absolute; inset: 0; }
+  .tile.paper .lbl { color: var(--ink); }
+  #apps { height: 1340px; }
+  .ag { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: 470px 470px; gap: 18px; margin-top: 60px; }
+  .tile { border-radius: 28px; position: relative; overflow: hidden; }
+  .tile .lbl { position: absolute; left: 26px; top: 22px; font-family: var(--cs-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+
+  #outcome { height: 980px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 70px; }
+  .stat { border-top: 1px solid var(--line-strong); padding-top: 18px; display: grid; gap: 6px; }
+  .stat b { font-family: var(--cs-display); font-size: 84px; line-height: .9; letter-spacing: -0.05em; font-weight: 700; }
+  .oc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 70px; }
+  .foot { position: absolute; left: 110px; right: 110px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" style="color:#F4EBDD">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.55 0 0 0 1.02" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6E5A55" stroke-width="1.3"/></pattern>
+    <pattern id="penS" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="8" stroke="#161616" stroke-width=".9"/></pattern>
+    <pattern id="penS2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="8" stroke="#161616" stroke-width=".9"/></pattern>
+    <pattern id="penD" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#161616" stroke-width="1"/></pattern>
+    <filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
+    <linearGradient id="kulhadG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E4A2A"/><stop offset=".45" stop-color="#C47A4E"/><stop offset="1" stop-color="#7A3C20"/></linearGradient>
+    <linearGradient id="chaiG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8A97C"/><stop offset="1" stop-color="#A9744B"/></linearGradient>
+    <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="frontLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="steamPat" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M10 70 C 0 55, 20 45, 10 30 S 20 5, 10 -5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+      <path d="M50 90 C 40 75, 60 65, 50 50 S 60 25, 50 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+    </pattern>
+
+    <!-- logo: a kulhad with one curl of steam that forms a "g" swirl -->
+    <symbol id="logo" viewBox="0 0 60 70">
+      <path d="M12 34 L48 34 L43 64 Q42 68 38 68 L22 68 Q18 68 17 64 Z" fill="currentColor"/>
+      <rect x="9" y="30" width="42" height="6" rx="3" fill="currentColor"/>
+      <path d="M30 26 C 22 20, 38 14, 30 8 S 32 0, 36 2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cup" viewBox="0 0 20 20"><path d="M3 6 L17 6 L15 17 Q14.6 18.5 13 18.5 L7 18.5 Q5.4 18.5 5 17 Z" fill="currentColor"/><rect x="2" y="4" width="16" height="3" rx="1.5" fill="currentColor"/></symbol>
+
+    <!-- Box front artwork, 200×300. Colour comes from the --c custom prop via fill="currentColor" on the base. -->
+    <g id="front-art">
+      <rect width="200" height="300" fill="currentColor"/>
+      <rect width="200" height="300" fill="url(#steamPat)" opacity=".55"/>
+      <rect x="0" y="0" width="200" height="34" fill="#F4EBDD"/>
+      <use href="#logo" x="12" y="6" width="18" height="22" style="color:#231510"/>
+      <text x="36" y="22" font-family="JetBrains Mono" font-size="8.5" font-weight="600" letter-spacing="1.6" fill="#231510">GHOONT CHAI CO.</text>
+      <text x="100" y="118" text-anchor="middle" font-family="Tiro Devanagari Hindi" font-size="64" fill="#F4EBDD">घूँट</text>
+      <!-- kulhad -->
+      <ellipse cx="100" cy="206" rx="40" ry="5" fill="#000" opacity=".2"/>
+      <path d="M68 150 L132 150 L124 198 Q122 205 114 205 L86 205 Q78 205 76 198 Z" fill="url(#kulhadG)"/>
+      <ellipse cx="100" cy="150" rx="33" ry="7" fill="#7A3C20"/>
+      <ellipse cx="100" cy="150" rx="28" ry="5" fill="url(#chaiG)"/>
+      <path d="M78 160 Q80 185 86 198" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="steam"><path d="M92 140 C 84 130, 100 124, 92 112"/><path d="M104 142 C 96 130, 112 122, 104 108"/><path d="M114 140 C 108 132, 120 126, 114 116"/></g>
+    </g>
+    <symbol id="front-kadak" viewBox="0 0 200 300"><g style="color:#9E2A2B"><use href="#front-art"/></g>
+      <text x="100" y="236" text-anchor="middle" font-family="DM Serif Display" font-size="25" fill="#F4EBDD">Masala Kadak</text>
+      <g style="color:#F6C66B"><use href="#cup" x="58" y="248" width="14" height="14"/><use href="#cup" x="75" y="248" width="14" height="14"/><use href="#cup" x="92" y="248" width="14" height="14"/><use href="#cup" x="109" y="248" width="14" height="14"/><use href="#cup" x="126" y="248" width="14" height="14"/></g>
+      <text x="100" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="1.2" fill="#F4EBDD" opacity=".85">LOOSE LEAF · 250 g</text></symbol>
+    <symbol id="front-elaichi" viewBox="0 0 200 300"><g style="color:#4F7A3A"><use href="#front-art"/></g>
+      <text x="100" y="236" text-anchor="middle" font-family="DM Serif Display" font-size="25" fill="#F4EBDD">Elaichi</text>
+      <g style="color:#F6C66B"><use href="#cup" x="58" y="248" width="14" height="14"/><use href="#cup" x="75" y="248" width="14" height="14"/><use href="#cup" x="92" y="248" width="14" height="14"/></g>
+      <g style="color:#F4EBDD" opacity=".3"><use href="#cup" x="109" y="248" width="14" height="14"/><use href="#cup" x="126" y="248" width="14" height="14"/></g>
+      <text x="100" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="1.2" fill="#F4EBDD" opacity=".85">LOOSE LEAF · 250 g</text></symbol>
+    <symbol id="front-adrak" viewBox="0 0 200 300"><g style="color:#D99A1E"><use href="#front-art"/></g>
+      <text x="100" y="236" text-anchor="middle" font-family="DM Serif Display" font-size="25" fill="#231510">Adrak Tulsi</text>
+      <g style="color:#231510"><use href="#cup" x="58" y="248" width="14" height="14"/><use href="#cup" x="75" y="248" width="14" height="14"/><use href="#cup" x="92" y="248" width="14" height="14"/><use href="#cup" x="109" y="248" width="14" height="14"/></g>
+      <g style="color:#231510" opacity=".25"><use href="#cup" x="126" y="248" width="14" height="14"/></g>
+      <text x="100" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="1.2" fill="#231510" opacity=".85">LOOSE LEAF · 250 g</text></symbol>
+
+    <!-- 3D carton, 200×300 front, 110 deep. side vector (50,-34) -->
+    <symbol id="box-kadak" viewBox="-10 -50 280 380"><use href="#box-shape"/><use href="#front-kadak" x="0" y="0" width="200" height="300" transform="matrix(1 0.12 0 1 0 0)"/><use href="#box-gloss"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="#7E1F20"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="url(#sideShade)"/><path d="M0 0 L200 24 L250 -10 L50 -34 Z" fill="#B23435"/></symbol>
+    <symbol id="box-elaichi" viewBox="-10 -50 280 380"><use href="#box-shape"/><use href="#front-elaichi" x="0" y="0" width="200" height="300" transform="matrix(1 0.12 0 1 0 0)"/><use href="#box-gloss"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="#3D602C"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="url(#sideShade)"/><path d="M0 0 L200 24 L250 -10 L50 -34 Z" fill="#5F8C47"/></symbol>
+    <symbol id="box-adrak" viewBox="-10 -50 280 380"><use href="#box-shape"/><use href="#front-adrak" x="0" y="0" width="200" height="300" transform="matrix(1 0.12 0 1 0 0)"/><use href="#box-gloss"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="#B57E14"/><path d="M200 24 L250 -10 L250 290 L200 324 Z" fill="url(#sideShade)"/><path d="M0 0 L200 24 L250 -10 L50 -34 Z" fill="#E8AE38"/></symbol>
+    <g id="box-shape"><ellipse cx="135" cy="322" rx="140" ry="14" fill="#000" opacity=".45" filter="url(#soft)"/></g>
+    <g id="box-gloss"><path d="M0 0 L200 24 L200 324 L0 300 Z" fill="url(#frontLight)"/><path d="M0 0 L200 24" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></g>
+  </defs>
+</svg>
+
+<!-- ═════════ COVER ═════════ -->
+<section class="panel cover dark" id="cover">
+  <span class="cs-label t">Packaging design</span><span class="cs-label t2">Concept · 2026</span>
+  <svg class="boxes" viewBox="0 0 760 380" aria-hidden="true">
+    <use href="#box-elaichi" x="20" y="40" width="230" height="312"/>
+    <use href="#box-adrak" x="500" y="40" width="230" height="312"/>
+    <use href="#box-kadak" x="250" y="10" width="260" height="353"/>
+  </svg>
+  <div class="big">GHOONT</div>
+  <div class="it">a sip of home,<br>three ways</div>
+</section>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="panel dark" id="hero">
+  <div class="top"><span class="cs-label"><b>●</b> Case study 02 — Packaging design</span><span class="cs-label">Vishal Devaiah · 2026</span></div>
+  <h1 class="cs-mega split">GHOONT</h1>
+  <p class="it cs-it" data-anim="blur" style="--d:.5s">a sip of home,<br>three ways</p>
+  <span class="deva" data-anim="rise" style="--d:.7s">घूँट — a sip</span>
+  <svg class="stage" viewBox="0 0 1180 470" role="img" aria-label="Three GHOONT tea cartons: Elaichi in green, Masala Kadak in brick red, Adrak Tulsi in turmeric yellow">
+    <g data-parallax="0.05"><use href="#box-elaichi" x="170" y="60" width="300" height="407"/></g>
+    <g><use href="#box-adrak" x="720" y="60" width="300" height="407"/></g>
+    <use href="#box-kadak" x="420" y="0" width="350" height="475"/>
+  </svg>
+  <dl class="glance" data-anim="stagger">
+    <div><dt>Client</dt><dd>GHOONT Chai Co. (self-initiated concept)</dd></div>
+    <div><dt>My role</dt><dd>Packaging design, structure, illustration, labelling</dd></div>
+    <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+    <div><dt>Deliverables</dt><dd>Carton &amp; dieline, label system, 3 blends, pouch, mailer</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════ 01 OVERVIEW ═════════ -->
+<section class="panel pad light" id="overview">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <div><span class="cs-label">Overview</span><h2 class="cs-h1" data-anim="mask">Make the chai shelf <span class="cs-it accent">easy to read.</span></h2></div>
+  </div>
+  <p class="cs-lead" style="margin:40px 0 60px 250px;max-width:38ch" data-anim="rise">GHOONT is a small-batch masala chai brand with three blends. The packaging had to stand out on a crowded shelf, tell blends apart at a glance, and show how strong each cup will be — before anyone reads the back.</p>
+  <div class="ov" data-anim="stagger">
+    <article class="ov-card"><span class="k">The challenge</span><p>Tea shelves are a wall of similar boxes covered in leaves and gardens. Shoppers pick by habit, and strength is the question nobody answers on the front.</p></article>
+    <article class="ov-card"><span class="k">The goal</span><ul><li>One colour per blend, readable from 2&nbsp;m</li><li>Strength shown as a simple icon scale</li><li>Hindi-first brand voice</li><li>One dieline for the whole range</li></ul></article>
+    <article class="ov-card"><span class="k">My role</span><ul><li>Naming &amp; brand voice</li><li>Carton structure &amp; dieline</li><li>Illustration &amp; pattern</li><li>Label hierarchy &amp; range</li></ul></article>
+  </div>
+</section>
+
+<!-- ═════════ 02 PROCESS ═════════ -->
+<section class="panel pad dark" id="process">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <div><span class="cs-label">Process</span><h2 class="cs-h2" data-anim="mask">From shelf walk <span class="cs-it accent">to print-ready file.</span></h2></div>
+  </div>
+  <ol class="proc" data-anim="stagger">
+    <li><span class="dot">01</span><span class="wk">Week 1</span><h3>Discover</h3><ul><li>Shelf audit in local stores</li><li>What shoppers look for first</li><li>Competitor colour map</li></ul></li>
+    <li><span class="dot">02</span><span class="wk">Week 1</span><h3>Define</h3><ul><li>Idea: the kulhad and its steam</li><li>Colour-per-blend rule</li><li>Strength meter concept</li></ul></li>
+    <li><span class="dot">03</span><span class="wk">Weeks 2–3</span><h3>Design</h3><ul><li>Carton structure &amp; dieline</li><li>Front-panel hierarchy tests</li><li>Pattern &amp; illustration</li></ul></li>
+    <li><span class="dot">04</span><span class="wk">Week 4</span><h3>Deliver</h3><ul><li>Print-ready dielines</li><li>Pouch &amp; mailer box</li><li>Range mockups</li></ul></li>
+  </ol>
+</section>
+
+<!-- ═════════ 03 MOODBOARD ═════════ -->
+<section class="panel pad brick" id="mood">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <div><span class="cs-label">Moodboard</span><h2 class="cs-h2" data-anim="mask">The roadside chai stall, <span class="cs-it accent">at 5&nbsp;pm.</span></h2></div>
+  </div>
+  <div class="mb" data-anim="stagger">
+    <figure style="left:0;top:0;width:520px;height:580px">
+      <svg viewBox="0 0 520 580" width="520" height="580" aria-label="Illustrated chai stall with a kettle, glasses and a hanging bulb">
+        <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2219"/><stop offset="1" stop-color="#231510"/></linearGradient>
+          <radialGradient id="bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6A8"/><stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/></radialGradient></defs>
+        <rect width="520" height="580" fill="url(#wall)"/>
+        <circle cx="260" cy="150" r="220" fill="url(#bulb)" opacity=".45"/>
+        <path d="M260 0 L260 120" stroke="#111" stroke-width="2"/><circle cx="260" cy="132" r="14" fill="#FFE6A8"/>
+        <rect x="0" y="380" width="520" height="200" fill="#5A3020"/><rect x="0" y="380" width="520" height="14" fill="#7A4630"/>
+        <!-- kettle -->
+        <g transform="translate(150 230)"><path d="M10 150 Q0 60 70 50 Q140 60 130 150 Z" fill="#9AA0A6"/><path d="M20 140 Q14 70 70 62" stroke="#fff" stroke-opacity=".5" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="45" y="36" width="50" height="16" rx="6" fill="#7E858C"/><path d="M128 90 Q170 80 180 40" stroke="#9AA0A6" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M30 50 Q70 0 110 50" stroke="#3B3F44" stroke-width="7" fill="none"/></g>
+        <g class="steam" transform="translate(330 220)"><path d="M0 40 C -10 20, 14 10, 0 -10"/><path d="M16 46 C 6 26, 30 16, 16 -6"/></g>
+        <!-- glasses -->
+        <g transform="translate(80 330)"><path d="M0 0 L36 0 L32 50 L4 50 Z" fill="#F4EBDD" opacity=".35"/><path d="M3 18 L33 18 L31 48 L5 48 Z" fill="url(#chaiG)"/></g>
+        <g transform="translate(360 330)"><path d="M0 0 L36 0 L32 50 L4 50 Z" fill="#F4EBDD" opacity=".35"/><path d="M3 14 L33 14 L31 48 L5 48 Z" fill="url(#chaiG)"/></g>
+        <g transform="translate(410 330)"><path d="M0 0 L36 0 L32 50 L4 50 Z" fill="#F4EBDD" opacity=".35"/><path d="M3 22 L33 22 L31 48 L5 48 Z" fill="url(#chaiG)"/></g>
+      </svg>
+      <span class="cap">Tapri, 5 pm</span>
+    </figure>
+    <figure style="left:540px;top:0;width:340px;height:280px;background:#B5683F">
+      <svg viewBox="0 0 340 280" width="340" height="280" aria-hidden="true">
+        <defs><pattern id="clay" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.2" fill="#8E4A2A"/><circle cx="10" cy="10" r="1" fill="#D08A5E"/></pattern></defs>
+        <rect width="340" height="280" fill="url(#clay)"/>
+        <g transform="translate(110 60)"><path d="M0 20 L120 20 L104 150 Q100 162 88 162 L32 162 Q20 162 16 150 Z" fill="url(#kulhadG)"/><ellipse cx="60" cy="20" rx="62" ry="12" fill="#7A3C20"/><ellipse cx="60" cy="20" rx="52" ry="8" fill="url(#chaiG)"/></g>
+      </svg>
+      <span class="cap">Kulhad clay</span>
+    </figure>
+    <figure style="left:900px;top:0;width:280px;height:280px;background:var(--cream);padding:22px 22px 50px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%">
+        <div style="border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FB06A,#4F7A3A)"></div>
+        <div style="border-radius:50%;background:radial-gradient(circle at 35% 30%,#F2C25A,#C98A12)"></div>
+        <div style="border-radius:50%;background:radial-gradient(circle at 35% 30%,#7A3B2E,#3A1A12)"></div>
+        <div style="border-radius:50%;background:radial-gradient(circle at 35% 30%,#C8553D,#8E2222)"></div>
+      </div>
+      <span class="cap ink">Cardamom · ginger · clove · chilli</span>
+    </figure>
+    <figure style="left:540px;top:300px;width:640px;height:280px;background:#F4EBDD;padding:30px 34px">
+      <div style="font-family:var(--deva);font-size:110px;line-height:1;color:var(--kadak)">घूँट</div>
+      <div style="display:flex;gap:28px;margin-top:18px;align-items:baseline;color:var(--ink)">
+        <span style="font-family:var(--brand-serif);font-size:44px">Kadak</span>
+        <span style="font-family:var(--brand-serif);font-style:italic;font-size:44px;color:var(--elaichi)">elaichi</span>
+        <span style="font-family:var(--cs-mono);font-size:14px;letter-spacing:.14em">250 G</span>
+      </div>
+      <span class="cap ink">Type: hand-painted sign energy, set clean</span>
+    </figure>
+    <figure style="left:0;top:600px;width:360px;height:300px;background:#231510">
+      <svg viewBox="0 0 360 300" width="360" height="300" aria-hidden="true" style="color:#F4EBDD"><rect width="360" height="300" fill="url(#steamPat)"/></svg>
+      <span class="cap">Steam, as a pattern</span>
+    </figure>
+    <figure style="left:380px;top:600px;width:330px;height:300px;background:#E3D2B8;display:grid;place-items:center">
+      <div style="display:flex;gap:14px">
+        <div style="width:70px;height:110px;border-radius:12px;background:#9E2A2B;box-shadow:inset -10px 0 0 rgba(0,0,0,.15)"></div>
+        <div style="width:70px;height:110px;border-radius:12px;background:#4F7A3A;box-shadow:inset -10px 0 0 rgba(0,0,0,.15)"></div>
+        <div style="width:70px;height:110px;border-radius:12px;background:#D99A1E;box-shadow:inset -10px 0 0 rgba(0,0,0,.15)"></div>
+      </div>
+      <span class="cap ink">Enamel tin colours</span>
+    </figure>
+    <figure style="left:730px;top:600px;width:450px;height:300px;background:var(--ink);padding:34px;display:grid;align-content:space-between;box-shadow:none;border:1px solid var(--line)">
+      <div style="font-family:var(--cs-display);font-weight:700;font-size:54px;line-height:.95;letter-spacing:-.035em">Honest. Warm.<br><span class="cs-it accent" style="font-weight:400">A little loud.</span></div>
+      <div class="cs-small">Brand voice — like the person who makes your chai.</div>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════ 04 WORKING BOARD ═════════ -->
+<section class="panel pad dark" id="board">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <div><span class="cs-label">Working board</span><h2 class="cs-h2" data-anim="mask">Testing the front panel <span class="cs-it accent">from two metres away.</span></h2></div>
+  </div>
+  <div class="board" data-anim="tilt">
+    <div class="bar">
+      <div class="tools"><i class="on">▸</i><i>#</i><i>□</i><i>✎</i><i>T</i><i>◌</i></div>
+      <div class="file">Packaging / <b>GHOONT — Carton v5</b></div>
+      <div class="who"><span style="background:#D99A1E">V</span><span style="background:#B8E1A6">P</span></div>
+      <span class="share">Share</span>
+    </div>
+    <div class="body">
+      <aside class="side">
+        <h5>Layers</h5>
+        <div class="row"><span class="ic"></span>01 Shelf audit</div>
+        <div class="row"><span class="ic"></span>02 Front layouts</div>
+        <div class="row in"><span class="ic"></span>v1 — leaf illustration</div>
+        <div class="row in"><span class="ic"></span>v2 — photo of tea</div>
+        <div class="row in"><span class="ic"></span>v3 — type only</div>
+        <div class="row in sel"><span class="ic"></span>v4 — kulhad + meter ✓</div>
+        <div class="row"><span class="ic"></span>03 Strength meter</div>
+        <div class="row"><span class="ic"></span>04 Dieline 100×150×55</div>
+        <div class="row"><span class="ic"></span>05 Range</div>
+        <div class="row"><span class="ic"></span>06 Pouch &amp; mailer</div>
+        <h5 style="margin-top:22px">Local styles</h5>
+        <div class="row"><span class="chip"><s style="background:#9E2A2B"></s>Kadak</span></div>
+        <div class="row"><span class="chip"><s style="background:#4F7A3A"></s>Elaichi</span></div>
+        <div class="row"><span class="chip"><s style="background:#D99A1E"></s>Adrak Tulsi</span></div>
+        <div class="row"><span class="chip"><s style="background:#F4EBDD"></s>Chai Cream</span></div>
+      </aside>
+      <div class="canvas">
+        <div class="fr" style="left:40px;top:50px;width:120px;height:180px;background:#5D7F45"><span class="t">v1 — leaf illustration</span>
+          <svg viewBox="0 0 120 180" width="120" height="180"><g fill="#8FB06A"><ellipse cx="40" cy="80" rx="14" ry="30" transform="rotate(-30 40 80)"/><ellipse cx="78" cy="70" rx="14" ry="30" transform="rotate(25 78 70)"/><ellipse cx="60" cy="110" rx="14" ry="30"/></g><text x="60" y="160" text-anchor="middle" font-family="DM Serif Display" font-size="16" fill="#F4EBDD">Ghoont</text><path d="M8 8 L112 172" stroke="#E5484D" stroke-width="3"/></svg></div>
+        <div class="fr" style="left:184px;top:50px;width:120px;height:180px;background:#3A2219"><span class="t">v2 — photo</span>
+          <svg viewBox="0 0 120 180" width="120" height="180"><rect x="10" y="30" width="100" height="90" fill="#6B4A36"/><circle cx="60" cy="75" r="28" fill="#A9744B"/><text x="60" y="152" text-anchor="middle" font-family="DM Serif Display" font-size="16" fill="#F4EBDD">Ghoont</text><path d="M8 8 L112 172" stroke="#E5484D" stroke-width="3"/></svg></div>
+        <div class="fr" style="left:328px;top:50px;width:120px;height:180px;background:#9E2A2B"><span class="t">v3 — type only</span>
+          <svg viewBox="0 0 120 180" width="120" height="180"><text x="60" y="100" text-anchor="middle" font-family="Tiro Devanagari Hindi" font-size="40" fill="#F4EBDD">घूँट</text></svg></div>
+        <div class="fr sel" style="left:472px;top:50px;width:120px;height:180px"><span class="t" style="color:#0D99FF">v4 — kulhad + meter</span>
+          <svg viewBox="0 0 200 300" width="120" height="180"><use href="#front-kadak"/></svg></div>
+        <!-- distance test -->
+        <div class="fr" style="left:40px;top:280px;width:552px;height:200px;background:#fff;padding:16px 20px"><span class="t">03 Strength meter — read at 25% scale (≈ 2 m)</span>
+          <div style="display:flex;gap:30px;align-items:center;height:100%">
+            <div style="display:grid;gap:6px;justify-items:center"><svg viewBox="0 0 200 300" width="50" height="75"><use href="#front-kadak"/></svg><span style="font-size:11px;color:#666">cups ✓</span></div>
+            <div style="display:grid;gap:6px;justify-items:center"><div style="width:50px;height:75px;background:#9E2A2B;display:grid;place-items:center;color:#F4EBDD;font-size:7px">STRENGTH 5/5</div><span style="font-size:11px;color:#666">text ✗</span></div>
+            <div style="display:grid;gap:6px;justify-items:center"><div style="width:50px;height:75px;background:#9E2A2B;display:grid;align-content:end;padding:6px"><div style="height:5px;background:#F6C66B"></div></div><span style="font-size:11px;color:#666">bar ✗</span></div>
+            <div style="flex:1;font-size:12px;line-height:1.5;color:#333">Cups beat text and bars: they read as “strength” without a label, and work in Hindi or English.</div>
+          </div></div>
+        <!-- dieline thumb -->
+        <div class="fr" style="left:40px;top:530px;width:552px;height:240px;background:#fff"><span class="t">04 Dieline 100 × 150 × 55 mm</span>
+          <svg viewBox="0 0 552 240" width="552" height="240"><g fill="none" stroke="#231510" stroke-width="1.2"><rect x="60" y="60" width="100" height="120"/><rect x="160" y="60" width="55" height="120"/><rect x="215" y="60" width="100" height="120"/><rect x="315" y="60" width="55" height="120"/><path d="M60 60 L60 30 L160 30 L160 60 M215 180 L215 210 L315 210 L315 180 M40 70 L60 60 M40 170 L60 180 L60 180 M40 70 L40 170"/></g><use href="#front-kadak" x="60" y="60" width="100" height="120"/></svg></div>
+        <div class="sticky" style="left:470px;top:250px;background:#FFE58F;transform:rotate(3deg);width:140px">Leaf art = every other brand. Go with the cup.</div>
+        <div class="pin" style="left:610px;top:120px"><b style="background:#D99A1E">V</b><span>Picked: v4</span></div>
+        <div class="pin" style="left:250px;top:240px"><b style="background:#B8E1A6;color:#111">P</b><span>Photo prints muddy on kraft</span></div>
+        <div class="cursor" style="left:420px;top:690px"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1 L16 10 L9 11 L6 18 Z" fill="#B8E1A6" stroke="#fff"/></svg><span style="background:#5E9B4A">Printer</span></div>
+      </div>
+      <aside class="side">
+        <h5>Design</h5>
+        <div class="prop"><span>Frame</span><i>Front v4</i></div>
+        <div class="prop"><span>W</span><i>100 mm</i></div>
+        <div class="prop"><span>H</span><i>150 mm</i></div>
+        <div class="prop"><span>Bleed</span><i>3 mm</i></div>
+        <div class="prop"><span>Colour</span><i>CMYK</i></div>
+        <h5 style="margin-top:18px">Fill</h5>
+        <div class="row"><span class="chip"><s style="background:#9E2A2B"></s>Kadak · 100%</span></div>
+        <h5 style="margin-top:18px">Export</h5>
+        <div class="row">PDF/X-4 · SVG · PNG</div>
+        <h5 style="margin-top:18px">Comments</h5>
+        <div class="row" style="white-space:normal;line-height:1.4">2 open · 11 resolved</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 05 STRUCTURE / DIELINE ═════════ -->
+<section class="panel pad light" id="dieline">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <div><span class="cs-label">Solution — Structure</span><h2 class="cs-h2" data-anim="mask">One tuck-end carton <span class="cs-it accent">for every blend.</span></h2></div>
+  </div>
+  <div class="die-wrap" data-anim="rise">
+    <svg viewBox="0 0 1100 690" role="img" aria-label="Flat dieline of a tuck-end carton, 100 by 150 by 55 millimetres, with the front panel artwork in place" data-anim="draw">
+      <g transform="translate(80 40)">
+        <!-- artwork on panels -->
+        <use href="#front-kadak" x="40" y="140" width="220" height="330"/>
+        <rect x="260" y="140" width="121" height="330" fill="#9E2A2B"/><rect x="260" y="140" width="121" height="330" fill="url(#steamPat)" style="color:#F4EBDD" opacity=".5"/>
+        <text transform="translate(334 305) rotate(-90)" text-anchor="middle" font-family="Tiro Devanagari Hindi" font-size="40" fill="#F4EBDD">घूँट</text>
+        <rect x="381" y="140" width="220" height="330" fill="#F4EBDD"/>
+        <g font-family="Inter Tight" fill="#231510"><text x="400" y="180" font-size="15" font-weight="600">How to make it</text><text x="400" y="204" font-size="11" opacity=".7">1 tsp per cup. Boil with water,</text><text x="400" y="220" font-size="11" opacity=".7">add milk, simmer 2 min.</text>
+          <rect x="400" y="360" width="182" height="92" fill="none" stroke="#231510" stroke-opacity=".35" stroke-dasharray="4 3"/><text x="410" y="380" font-size="10" opacity=".7">Mandatory declarations</text><text x="410" y="396" font-size="9" opacity=".55">FSSAI licence · MRP · net qty</text><text x="410" y="410" font-size="9" opacity=".55">batch · dates · ingredients</text><rect x="410" y="420" width="90" height="22" fill="#231510" opacity=".8"/></g>
+        <rect x="601" y="140" width="121" height="330" fill="#9E2A2B"/>
+        <g transform="translate(661 300)" style="color:#F4EBDD"><use href="#logo" x="-18" y="-22" width="36" height="44"/></g>
+        <!-- cut lines -->
+        <g fill="none" stroke="#231510" stroke-width="1.6">
+          <path class="dr" d="M40 140 L40 470 M722 140 L722 470 M0 150 L40 140 M0 460 L40 470 M0 150 L0 460"/>
+          <path class="dr" d="M40 140 L40 80 Q40 40 80 40 L220 40 Q260 40 260 80 L260 140" style="--d:.2s"/>
+          <path class="dr" d="M262 140 L270 92 L370 92 L379 140 M603 140 L611 92 L711 92 L720 140" style="--d:.35s"/>
+          <path class="dr" d="M381 470 L381 530 Q381 570 421 570 L561 570 Q601 570 601 530 L601 470" style="--d:.5s"/>
+          <path class="dr" d="M262 470 L270 518 L370 518 L379 470 M603 470 L611 518 L711 518 L720 470 M381 140 L601 140 M40 470 L381 470 M601 470 L722 470" style="--d:.65s"/>
+        </g>
+        <!-- fold lines -->
+        <g fill="none" stroke="#D9534F" stroke-width="1.4" stroke-dasharray="6 5"><path d="M260 140 L260 470 M381 140 L381 470 M601 140 L601 470 M40 140 L260 140 M601 140 L722 140 M40 470 L40 470"/><path d="M40 470 L260 470"/></g>
+        <!-- glue -->
+        <path d="M0 150 L40 140 L40 470 L0 460 Z" fill="#4F7A3A" opacity=".15"/>
+        <!-- dims -->
+        <g font-family="JetBrains Mono" font-size="12" fill="#231510" opacity=".7">
+          <path d="M40 600 L260 600 M40 594 L40 606 M260 594 L260 606" stroke="#231510"/><text x="150" y="620" text-anchor="middle">100</text>
+          <path d="M260 600 L381 600 M381 594 L381 606" stroke="#231510"/><text x="320" y="620" text-anchor="middle">55</text>
+          <path d="M760 140 L760 470 M754 140 L766 140 M754 470 L766 470" stroke="#231510"/><text x="775" y="310">150</text>
+          <text x="140" y="90" text-anchor="middle">TUCK FLAP</text><text x="16" y="310" transform="rotate(-90 16 310)" text-anchor="middle">GLUE</text>
+          <text x="150" y="495" text-anchor="middle">FRONT</text><text x="491" y="495" text-anchor="middle">BACK</text>
+        </g>
+      </g>
+      <!-- folded preview -->
+      <g transform="translate(900 120)"><use href="#box-kadak" width="170" height="231"/></g>
+      <text x="985" y="400" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#231510" opacity=".6">FOLDED</text>
+    </svg>
+    <div class="legend"><span><i></i>Cut</span><span><i class="f"></i>Fold</span><span><i class="g"></i>Glue area (tinted)</span><span>Units: mm · 3 mm bleed</span><span>Board: 350 gsm FBB</span></div>
+  </div>
+</section>
+
+<!-- ═════════ 06 LABEL ANATOMY ═════════ -->
+<section class="panel pad dark" id="anatomy">
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <div><span class="cs-label">Solution — Front-panel hierarchy</span><h2 class="cs-h2" data-anim="mask">Read it in <span class="cs-it accent">this order.</span></h2></div>
+  </div>
+  <div class="anat">
+    <svg viewBox="0 0 520 720" role="img" aria-label="The Masala Kadak front panel with six numbered callouts" data-anim="zoom">
+      <ellipse cx="260" cy="700" rx="200" ry="14" fill="#000" opacity=".5" filter="url(#soft)"/>
+      <use href="#front-kadak" x="60" y="40" width="400" height="600"/>
+      <g font-family="JetBrains Mono" font-size="13" fill="#231510">
+        <g><circle cx="40" cy="74" r="16" fill="#D99A1E"/><text x="40" y="79" text-anchor="middle">1</text></g>
+        <g><circle cx="480" cy="220" r="16" fill="#D99A1E"/><text x="480" y="225" text-anchor="middle">2</text></g>
+        <g><circle cx="40" cy="380" r="16" fill="#D99A1E"/><text x="40" y="385" text-anchor="middle">3</text></g>
+        <g><circle cx="480" cy="510" r="16" fill="#D99A1E"/><text x="480" y="515" text-anchor="middle">4</text></g>
+        <g><circle cx="40" cy="545" r="16" fill="#D99A1E"/><text x="40" y="550" text-anchor="middle">5</text></g>
+        <g><circle cx="480" cy="610" r="16" fill="#D99A1E"/><text x="480" y="615" text-anchor="middle">6</text></g>
+      </g>
+    </svg>
+    <ol class="callouts" data-anim="stagger">
+      <li><span class="n">1</span><div><b>Brand strip</b><p class="cs-body">A cream band with the logo keeps the brand consistent across all three colours.</p></div></li>
+      <li><span class="n">2</span><div><b>घूँट, Hindi-first</b><p class="cs-body">The name is set in Devanagari as the hero — the one thing you remember.</p></div></li>
+      <li><span class="n">3</span><div><b>The kulhad</b><p class="cs-body">One illustration on every box; the steam rises into the pattern behind it.</p></div></li>
+      <li><span class="n">4</span><div><b>Blend name</b><p class="cs-body">A warm serif for the blend, in English for wider reach.</p></div></li>
+      <li><span class="n">5</span><div><b>Strength meter</b><p class="cs-body">One to five cups. Readable from two metres, no language needed.</p></div></li>
+      <li><span class="n">6</span><div><b>Format &amp; weight</b><p class="cs-body">Small mono caps: present, never competing.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ 07 RANGE ═════════ -->
+<section class="panel pad light" id="range">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <div><span class="cs-label">Solution — The range</span><h2 class="cs-h2" data-anim="mask">One system, <span class="cs-it accent">three personalities.</span></h2></div>
+  </div>
+  <div class="range" data-anim="stagger">
+    <article class="rc" style="background:linear-gradient(160deg,#B23435,#7E1F20)">
+      <div class="stage"><svg class="sk" data-anim="draw" viewBox="0 0 300 360" width="100%" height="100%" role="img" aria-label="Hand-drawn watercolour sketch of the Masala Kadak carton"><g stroke="#9C8F84" stroke-width="1" opacity=".5" fill="none"><path d="M135 40 V340"/><path d="M40 92 H270"/></g><ellipse cx="162" cy="330" rx="108" ry="9" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#wash)"><path d="M70 92 H200 V318 H70 Z" fill="#B23435"/><path d="M200 92 L246 66 V292 L200 318 Z" fill="#6E1A1B"/><path d="M70 92 L116 66 H246 L200 92 Z" fill="#D2585A"/><path d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z" fill="#B5653A"/></g><path d="M84 128 Q90 210 84 300" stroke="#FBF6EC" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/><path d="M128 190 q-5 -8 0 -15 q5 -7 0 -14 M142 190 q-5 -8 0 -15 q5 -7 0 -14" stroke="#FBF6EC" stroke-width="2" fill="none" opacity=".8" filter="url(#ink)"/><text x="135" y="176" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:46px" fill="#FBF6EC" stroke="#161616" stroke-width="0.8">घूँट</text><text x="135" y="278" text-anchor="middle" class="hand" style="font-size:23px;fill:#FBF6EC" >Masala Kadak</text><path d="M100 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M115 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M130 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M145 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M160 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M70 92 H200 V318 H70 Z"/><path class="dr" d="M200 92 L246 66 V292 L200 318 Z"/><path class="dr" d="M70 92 L116 66 H246 L200 92 Z"/><path class="dr" d="M70 92 H200 V118 H70 Z"/><path class="dr" d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z"/><path class="dr" d="M115 200 a20 5 0 1 0 40 0 a20 5 0 1 0 -40 0 Z"/></g><text x="135" y="111" text-anchor="middle" class="hand" style="font-size:14px;fill:#161616" >GHOONT CHAI CO.</text><text x="8" y="34" text-anchor="start" class="hand" style="font-size:20px;fill:#161616" >Hindi first, big</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M60 42 Q92 70 104 144"/><path class="dr" d="M97 135 L104 146 L109 134"/></g><text x="292" y="352" text-anchor="end" class="hand" style="font-size:20px;fill:#161616" >5 cups = strongest</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M228 336 Q200 318 178 302"/><path class="dr" d="M190 300 L177 302 L184 312"/></g></svg></div>
+      <div class="notes">Blend 01 · Strongest</div><h3 class="nm">Masala Kadak</h3>
+      <p style="opacity:.85;font-size:17px;line-height:1.5">Black tea with clove, pepper and ginger. For the first cup of the day.</p>
+      <div class="meter" style="color:#F6C66B"><svg width="100" height="18" viewBox="0 0 100 18"><use href="#cup" x="0" width="18" height="18"/><use href="#cup" x="20" width="18" height="18"/><use href="#cup" x="40" width="18" height="18"/><use href="#cup" x="60" width="18" height="18"/><use href="#cup" x="80" width="18" height="18"/></svg>5 / 5</div>
+    </article>
+    <article class="rc" style="background:linear-gradient(160deg,#5F8C47,#3D602C)">
+      <div class="stage"><svg class="sk" data-anim="draw" viewBox="0 0 300 360" width="100%" height="100%" role="img" aria-label="Hand-drawn watercolour sketch of the Elaichi carton"><g stroke="#9C8F84" stroke-width="1" opacity=".5" fill="none"><path d="M135 40 V340"/><path d="M40 92 H270"/></g><ellipse cx="162" cy="330" rx="108" ry="9" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#wash)"><path d="M70 92 H200 V318 H70 Z" fill="#5F8C47"/><path d="M200 92 L246 66 V292 L200 318 Z" fill="#2F4A22"/><path d="M70 92 L116 66 H246 L200 92 Z" fill="#86B26A"/><path d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z" fill="#B5653A"/></g><path d="M84 128 Q90 210 84 300" stroke="#FBF6EC" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/><path d="M128 190 q-5 -8 0 -15 q5 -7 0 -14 M142 190 q-5 -8 0 -15 q5 -7 0 -14" stroke="#FBF6EC" stroke-width="2" fill="none" opacity=".8" filter="url(#ink)"/><text x="135" y="176" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:46px" fill="#FBF6EC" stroke="#161616" stroke-width="0.8">घूँट</text><text x="135" y="278" text-anchor="middle" class="hand" style="font-size:23px;fill:#FBF6EC" >Elaichi</text><path d="M100 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M115 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M130 290 h11 l-2 10 h-7 z" fill="#FBF6EC" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M145 290 h11 l-2 10 h-7 z" fill="none" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/><path d="M160 290 h11 l-2 10 h-7 z" fill="none" stroke="#FBF6EC" stroke-width="1.2" filter="url(#ink)"/></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M70 92 H200 V318 H70 Z"/><path class="dr" d="M200 92 L246 66 V292 L200 318 Z"/><path class="dr" d="M70 92 L116 66 H246 L200 92 Z"/><path class="dr" d="M70 92 H200 V118 H70 Z"/><path class="dr" d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z"/><path class="dr" d="M115 200 a20 5 0 1 0 40 0 a20 5 0 1 0 -40 0 Z"/></g><text x="135" y="111" text-anchor="middle" class="hand" style="font-size:14px;fill:#161616" >GHOONT CHAI CO.</text><text x="8" y="34" text-anchor="start" class="hand" style="font-size:20px;fill:#161616" >cardamom green</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M60 42 Q120 60 150 84"/><path class="dr" d="M138 82 L151 85 L143 95"/></g><text x="292" y="352" text-anchor="end" class="hand" style="font-size:20px;fill:#161616" >3 / 5 — gentle</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M232 336 Q210 318 176 302"/><path class="dr" d="M188 300 L175 302 L182 312"/></g></svg></div>
+      <div class="notes">Blend 02 · Gentle</div><h3 class="nm">Elaichi</h3>
+      <p style="opacity:.85;font-size:17px;line-height:1.5">Black tea with green cardamom. Sweet, fragrant, for the evening.</p>
+      <div class="meter" style="color:#F6C66B"><svg width="100" height="18" viewBox="0 0 100 18"><use href="#cup" x="0" width="18" height="18"/><use href="#cup" x="20" width="18" height="18"/><use href="#cup" x="40" width="18" height="18"/><g opacity=".3" style="color:#F4EBDD"><use href="#cup" x="60" width="18" height="18"/><use href="#cup" x="80" width="18" height="18"/></g></svg>3 / 5</div>
+    </article>
+    <article class="rc" style="background:linear-gradient(160deg,#E8AE38,#B57E14);color:#231510">
+      <div class="stage"><svg class="sk" data-anim="draw" viewBox="0 0 300 360" width="100%" height="100%" role="img" aria-label="Hand-drawn watercolour sketch of the Adrak Tulsi carton"><g stroke="#9C8F84" stroke-width="1" opacity=".5" fill="none"><path d="M135 40 V340"/><path d="M40 92 H270"/></g><ellipse cx="162" cy="330" rx="108" ry="9" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#wash)"><path d="M70 92 H200 V318 H70 Z" fill="#E8AE38"/><path d="M200 92 L246 66 V292 L200 318 Z" fill="#9C6A10"/><path d="M70 92 L116 66 H246 L200 92 Z" fill="#F3CC6C"/><path d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z" fill="#B5653A"/></g><path d="M84 128 Q90 210 84 300" stroke="#FBF6EC" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/><path d="M128 190 q-5 -8 0 -15 q5 -7 0 -14 M142 190 q-5 -8 0 -15 q5 -7 0 -14" stroke="#FBF6EC" stroke-width="2" fill="none" opacity=".8" filter="url(#ink)"/><text x="135" y="176" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:46px" fill="#231510" stroke="#161616" stroke-width="0.8">घूँट</text><text x="135" y="278" text-anchor="middle" class="hand" style="font-size:23px;fill:#231510" >Adrak Tulsi</text><path d="M100 290 h11 l-2 10 h-7 z" fill="#231510" stroke="#231510" stroke-width="1.2" filter="url(#ink)"/><path d="M115 290 h11 l-2 10 h-7 z" fill="#231510" stroke="#231510" stroke-width="1.2" filter="url(#ink)"/><path d="M130 290 h11 l-2 10 h-7 z" fill="#231510" stroke="#231510" stroke-width="1.2" filter="url(#ink)"/><path d="M145 290 h11 l-2 10 h-7 z" fill="#231510" stroke="#231510" stroke-width="1.2" filter="url(#ink)"/><path d="M160 290 h11 l-2 10 h-7 z" fill="none" stroke="#231510" stroke-width="1.2" filter="url(#ink)"/></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M70 92 H200 V318 H70 Z"/><path class="dr" d="M200 92 L246 66 V292 L200 318 Z"/><path class="dr" d="M70 92 L116 66 H246 L200 92 Z"/><path class="dr" d="M70 92 H200 V118 H70 Z"/><path class="dr" d="M115 200 H155 L149 248 Q148 254 142 254 H128 Q122 254 121 248 Z"/><path class="dr" d="M115 200 a20 5 0 1 0 40 0 a20 5 0 1 0 -40 0 Z"/></g><text x="135" y="111" text-anchor="middle" class="hand" style="font-size:14px;fill:#161616" >GHOONT CHAI CO.</text><text x="8" y="34" text-anchor="start" class="hand" style="font-size:20px;fill:#161616" >dark ink on yellow</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M70 42 Q96 80 110 146"/><path class="dr" d="M102 137 L110 148 L115 136"/></g><text x="292" y="352" text-anchor="end" class="hand" style="font-size:20px;fill:#161616" >4 / 5 — warming</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M232 336 Q210 318 176 302"/><path class="dr" d="M188 300 L175 302 L182 312"/></g></svg></div>
+      <div class="notes">Blend 03 · Warming</div><h3 class="nm">Adrak Tulsi</h3>
+      <p style="opacity:.85;font-size:17px;line-height:1.5">Black tea with ginger and holy basil. For rainy afternoons.</p>
+      <div class="meter"><svg width="100" height="18" viewBox="0 0 100 18"><use href="#cup" x="0" width="18" height="18"/><use href="#cup" x="20" width="18" height="18"/><use href="#cup" x="40" width="18" height="18"/><use href="#cup" x="60" width="18" height="18"/><g opacity=".25"><use href="#cup" x="80" width="18" height="18"/></g></svg>4 / 5</div>
+    </article>
+  </div>
+</section>
+
+<!-- ═════════ 08 APPLICATIONS ═════════ -->
+<section class="panel pad brick" id="apps">
+  <div class="sec-head">
+    <span class="sec-num">08</span>
+    <div><span class="cs-label">Solution — Beyond the box</span><h2 class="cs-h2" data-anim="mask">Refill, gift, <span class="cs-it accent">deliver.</span></h2></div>
+  </div>
+  <div class="ag">
+    <div class="tile paper" data-anim="zoom"><svg class="sk" data-anim="draw" viewBox="0 0 540 470" width="100%" height="100%" role="img" aria-label="Black pen ideation sketch of the stand-up refill pouch with zip, hang hole and the Hindi wordmark"><ellipse cx="270" cy="432" rx="150" ry="10" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#ink)"><path d="M170 110 H370 L378 398 Q370 418 350 420 H190 Q170 418 162 398 Z" fill="url(#penS)"/></g></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M170 110 H370 L378 398 Q370 418 350 420 H190 Q170 418 162 398 Z"/><path class="dr" d="M176 150 H364"/><path class="dr" d="M170 404 Q270 382 370 404"/><path class="dr" d="M263 128 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z"/><path class="dr" d="M186 112 V400"/><path class="dr" d="M362 112 V400"/><path class="dr" d="M250 290 H290 L285 328 Q284 334 278 334 H262 Q256 334 255 328 Z"/><path class="dr" d="M250 290 a20 5 0 1 0 40 0 a20 5 0 1 0 -40 0 Z"/><path class="dr" d="M262 280 q-5 -8 0 -15 q5 -7 0 -14 M278 280 q-5 -8 0 -15 q5 -7 0 -14"/></g><rect x="200" y="186" width="140" height="72" fill="#F6EEDF" filter="url(#ink)" class="wsh"/><text x="270" y="240" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:58px" fill="#F6EEDF" stroke="#161616" stroke-width="1.6">घूँट</text><text x="270" y="368" text-anchor="middle" class="hand" style="font-size:26px;fill:#161616" >Masala Kadak</text><text x="270" y="392" text-anchor="middle" class="hand" style="font-size:18px;fill:#161616" >REFILL · 500 g</text><text x="386" y="70" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >hang hole</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M398 76 Q320 92 280 122"/><path class="dr" d="M290 112 L279 123 L293 126"/></g><text x="392" y="160" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >zip — reseal</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M392 154 Q378 152 366 150"/><path class="dr" d="M376 144 L365 150 L376 156"/></g><text x="20" y="456" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >refill = cheaper than a carton</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M60 438 Q100 420 160 400"/><path class="dr" d="M148 398 L161 400 L153 410"/></g></svg><span class="lbl">Refill pouch</span></div>
+    <div class="tile paper" data-anim="zoom" style="--d:.1s"><svg class="sk" data-anim="draw" viewBox="0 0 740 470" width="100%" height="100%" role="img" aria-label="Black pen ideation sketch of the kraft gift mailer holding three cartons, wordmark printed inside the lid"><ellipse cx="400" cy="420" rx="260" ry="10" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#ink)"><path d="M230 200 L640 200 L664 74 L254 74 Z" fill="url(#penS)"/><path d="M560 250 L640 200 V358 L560 408 Z" fill="url(#penD)"/><path d="M214 160 H304 V250 H214 Z" fill="url(#penS2)"/><path d="M322 150 H412 V250 H322 Z" fill="url(#penS)"/><path d="M322 150 H412 V250 H322 Z" fill="url(#penS2)"/><path d="M430 160 H520 V250 H430 Z" fill="url(#penD)"/></g></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M230 200 L640 200 L664 74 L254 74 Z"/><path class="dr" d="M150 250 L230 200 H640 L560 250 Z"/><path class="dr" d="M214 160 H304 V250 H214 Z"/><path class="dr" d="M322 150 H412 V250 H322 Z"/><path class="dr" d="M430 160 H520 V250 H430 Z"/><path class="dr" d="M214 176 H304"/><path class="dr" d="M322 166 H412"/><path class="dr" d="M430 176 H520"/></g><path d="M150 250 H560 V408 H150 Z" fill="#F6EEDF"/><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M150 250 H560 V408 H150 Z"/><path class="dr" d="M560 250 L640 200 V358 L560 408 Z"/><path class="dr" d="M150 250 H560"/></g><text x="447" y="150" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:52px" fill="#F6EEDF" stroke="#161616" stroke-width="1.6">घूँट</text><text x="355" y="340" text-anchor="middle" class="hand" style="font-size:22px;fill:#161616" >GHOONT CHAI CO.  ·  HANDLE WITH CHAI</text><text x="259" y="212" text-anchor="middle" class="hand" style="font-size:15px;fill:#161616" >Elaichi</text><text x="367" y="212" text-anchor="middle" class="hand" style="font-size:15px;fill:#161616" >Kadak</text><text x="475" y="212" text-anchor="middle" class="hand" style="font-size:15px;fill:#161616" >Adrak</text><text x="40" y="70" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >wordmark inside the lid —</text><text x="40" y="94" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >the unboxing moment</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M240 100 Q300 120 380 140"/><path class="dr" d="M368 134 L381 140 L370 148"/></g><text x="40" y="452" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >kraft, one-colour print</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M170 438 Q190 424 210 410"/><path class="dr" d="M200 410 L211 409 L207 420"/></g><text x="700" y="452" text-anchor="end" class="hand" style="font-size:22px;fill:#161616" >3 blends = gift set</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M610 432 Q560 330 500 254"/><path class="dr" d="M502 266 L499 253 L511 259"/></g></svg><span class="lbl">Gift mailer</span></div>
+    <div class="tile paper" data-anim="zoom" style="--d:.15s"><svg class="sk" data-anim="draw" viewBox="0 0 540 470" width="100%" height="100%" role="img" aria-label="Black pen ideation sketch of a paper chai cup with a GHOONT sleeve and rising steam"><ellipse cx="270" cy="430" rx="120" ry="10" fill="url(#hatch)" opacity="0.5" filter="url(#ink)"/><g class="wsh"><g filter="url(#ink)"><path d="M190 140 H350 L332 404 Q330 418 316 418 H224 Q210 418 208 404 Z" fill="url(#penS2)"/></g><path d="M200 246 H340 L333 334 H207 Z" fill="#F6EEDF"/></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M190 140 H350 L332 404 Q330 418 316 418 H224 Q210 418 208 404 Z"/><path class="dr" d="M190 140 a80 14 0 1 0 160 0 a80 14 0 1 0 -160 0 Z"/><path class="dr" d="M204 140 a66 9 0 1 0 132 0 a66 9 0 1 0 -132 0 Z"/><path class="dr" d="M200 246 H340 L333 334 H207 Z"/><path class="dr" d="M240 118 q-10 -16 0 -30 q10 -14 0 -28"/><path class="dr" d="M270 112 q-10 -16 0 -30 q10 -14 0 -28"/><path class="dr" d="M300 118 q-10 -16 0 -30 q10 -14 0 -28"/></g><text x="270" y="308" text-anchor="middle" filter="url(#ink)" style="font-family:'Tiro Devanagari Hindi', serif;font-size:50px" fill="#F6EEDF" stroke="#161616" stroke-width="1.6">घूँट</text><text x="370" y="236" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >sleeve =</text><text x="370" y="260" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >brand on the street</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M372 270 Q356 284 340 290"/><path class="dr" d="M350 282 L339 291 L352 294"/></g><text x="18" y="92" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >one-colour print,</text><text x="18" y="116" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >cheap for stalls</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M96 126 Q150 200 206 270"/><path class="dr" d="M194 266 L207 271 L203 258"/></g></svg><span class="lbl">Stall sleeve</span></div>
+    <div class="tile paper" data-anim="zoom" style="--d:.2s"><svg class="sk" data-anim="draw" viewBox="0 0 740 470" width="100%" height="100%" role="img" aria-label="Black pen ideation sketch of GHOONT cartons faced on two shop shelves with a price tag"><g class="wsh"><g filter="url(#ink)"><path d="M70 90 H148 V200 H70 Z" fill="url(#penS)"/><path d="M70 90 H148 V200 H70 Z" fill="url(#penS2)"/><path d="M148 90 L162 80 V190 L148 200 Z" fill="url(#penD)"/><path d="M166 90 H244 V200 H166 Z" fill="url(#penS)"/><path d="M166 90 H244 V200 H166 Z" fill="url(#penS2)"/><path d="M244 90 L258 80 V190 L244 200 Z" fill="url(#penD)"/><path d="M262 90 H340 V200 H262 Z" fill="url(#penD)"/><path d="M340 90 L354 80 V190 L340 200 Z" fill="url(#penD)"/><path d="M358 90 H436 V200 H358 Z" fill="url(#penD)"/><path d="M436 90 L450 80 V190 L436 200 Z" fill="url(#penD)"/><path d="M454 90 H532 V200 H454 Z" fill="url(#penS)"/><path d="M532 90 L546 80 V190 L532 200 Z" fill="url(#penD)"/><path d="M550 90 H628 V200 H550 Z" fill="url(#penS)"/><path d="M628 90 L642 80 V190 L628 200 Z" fill="url(#penD)"/><path d="M70 270 H148 V380 H70 Z" fill="url(#penS)"/><path d="M148 270 L162 260 V370 L148 380 Z" fill="url(#penD)"/><path d="M166 270 H244 V380 H166 Z" fill="url(#penS)"/><path d="M166 270 H244 V380 H166 Z" fill="url(#penS2)"/><path d="M244 270 L258 260 V370 L244 380 Z" fill="url(#penD)"/><path d="M262 270 H340 V380 H262 Z" fill="url(#penS)"/><path d="M262 270 H340 V380 H262 Z" fill="url(#penS2)"/><path d="M340 270 L354 260 V370 L340 380 Z" fill="url(#penD)"/><path d="M358 270 H436 V380 H358 Z" fill="url(#penD)"/><path d="M436 270 L450 260 V370 L436 380 Z" fill="url(#penD)"/><path d="M454 270 H532 V380 H454 Z" fill="url(#penS)"/><path d="M454 270 H532 V380 H454 Z" fill="url(#penS2)"/><path d="M532 270 L546 260 V370 L532 380 Z" fill="url(#penD)"/><path d="M550 270 H628 V380 H550 Z" fill="url(#penD)"/><path d="M628 270 L642 260 V370 L628 380 Z" fill="url(#penD)"/></g></g><g filter="url(#ink)" stroke="#161616" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path class="dr" d="M70 90 H148 V200 H70 Z"/><path class="dr" d="M148 90 L162 80 V190 L148 200 Z"/><path class="dr" d="M70 108 H148"/><path class="dr" d="M166 90 H244 V200 H166 Z"/><path class="dr" d="M244 90 L258 80 V190 L244 200 Z"/><path class="dr" d="M166 108 H244"/><path class="dr" d="M262 90 H340 V200 H262 Z"/><path class="dr" d="M340 90 L354 80 V190 L340 200 Z"/><path class="dr" d="M262 108 H340"/><path class="dr" d="M358 90 H436 V200 H358 Z"/><path class="dr" d="M436 90 L450 80 V190 L436 200 Z"/><path class="dr" d="M358 108 H436"/><path class="dr" d="M454 90 H532 V200 H454 Z"/><path class="dr" d="M532 90 L546 80 V190 L532 200 Z"/><path class="dr" d="M454 108 H532"/><path class="dr" d="M550 90 H628 V200 H550 Z"/><path class="dr" d="M628 90 L642 80 V190 L628 200 Z"/><path class="dr" d="M550 108 H628"/><path class="dr" d="M70 270 H148 V380 H70 Z"/><path class="dr" d="M148 270 L162 260 V370 L148 380 Z"/><path class="dr" d="M70 288 H148"/><path class="dr" d="M166 270 H244 V380 H166 Z"/><path class="dr" d="M244 270 L258 260 V370 L244 380 Z"/><path class="dr" d="M166 288 H244"/><path class="dr" d="M262 270 H340 V380 H262 Z"/><path class="dr" d="M340 270 L354 260 V370 L340 380 Z"/><path class="dr" d="M262 288 H340"/><path class="dr" d="M358 270 H436 V380 H358 Z"/><path class="dr" d="M436 270 L450 260 V370 L436 380 Z"/><path class="dr" d="M358 288 H436"/><path class="dr" d="M454 270 H532 V380 H454 Z"/><path class="dr" d="M532 270 L546 260 V370 L532 380 Z"/><path class="dr" d="M454 288 H532"/><path class="dr" d="M550 270 H628 V380 H550 Z"/><path class="dr" d="M628 270 L642 260 V370 L628 380 Z"/><path class="dr" d="M550 288 H628"/><path class="dr" d="M30 200 H710"/><path class="dr" d="M30 214 H710"/><path class="dr" d="M30 380 H710"/><path class="dr" d="M30 394 H710"/><path class="dr" d="M610 228 H690 V256 H610 Z"/></g><text x="650" y="249" text-anchor="middle" class="hand" style="font-size:20px;fill:#161616" >₹ 240</text><text x="30" y="456" text-anchor="start" class="hand" style="font-size:22px;fill:#161616" >colour blocks read from 2 m away</text><text x="700" y="64" text-anchor="end" class="hand" style="font-size:22px;fill:#161616" >2 facings per blend</text><g filter="url(#ink)" stroke="#161616" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="dr" d="M560 70 Q520 80 498 92"/><path class="dr" d="M508 84 L497 93 L510 96"/></g></svg><span class="lbl">On shelf</span></div>
+  </div>
+</section>
+
+<!-- ═════════ OUTCOME ═════════ -->
+<section class="panel pad dark" id="outcome">
+  <div class="sec-head">
+    <span class="sec-num">09</span>
+    <div><span class="cs-label">Outcome &amp; learnings</span><h2 class="cs-h1" data-anim="mask">Pick your strength <span class="cs-it accent">before you read a word.</span></h2></div>
+  </div>
+  <div class="stats" data-anim="stagger">
+    <div class="stat"><b data-count="1">1</b><span class="cs-small">dieline for the whole range</span></div>
+    <div class="stat"><b data-count="3">3</b><span class="cs-small">blends, one colour each</span></div>
+    <div class="stat"><b data-count="5">5</b><span class="cs-small">front layouts tested</span></div>
+    <div class="stat"><b data-count="6">6</b><span class="cs-small">pieces: carton, pouch, mailer, sleeve, shelf, label</span></div>
+  </div>
+  <div class="oc" data-anim="stagger">
+    <article class="ov-card"><span class="k">What worked</span><p>The strength meter turned a back-of-pack detail into the reason to pick a box. Colour-per-blend plus one shared illustration keeps the range unified but easy to sort.</p></article>
+    <article class="ov-card"><span class="k">Next steps</span><ul><li>Print proofs on kraft and white board</li><li>Shelf test with real shoppers</li><li>Add a seasonal limited blend</li></ul></article>
+  </div>
+  <div class="foot"><span class="cs-label">GHOONT is a fictional brand created for this portfolio.</span><span style="color:var(--cream)"><svg width="40" height="46"><use href="#logo"/></svg></span></div>
+</section>
+
+<script src="../_shared/panels.js"></script>
+</body>
+</html>
