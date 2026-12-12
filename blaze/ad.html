@@ -8,6 +8,26 @@ html,body{margin:0;background:#160C07}
 .a{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
 .big{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1}
 .ember{position:absolute;border-radius:50%;background:#FFC36B}
+
+/* 16:9 landscape layout, enabled with ?land */
+#stage.land{width:1920px;height:1080px}
+.land #s1a{top:170px!important;font-size:150px!important}
+.land #s1b{top:325px!important;font-size:150px!important}
+.land #s1c{top:480px!important;font-size:120px!important}
+.land #s1d{top:610px!important;font-size:180px!important}
+.land #s2flame{left:735px!important;top:260px!important;width:450px;height:540px}
+.land #s2t{top:360px!important;font-size:180px!important}
+.land #s3t1,.land #s3t2,.land #s3t3{right:900px!important}
+.land #s3t1{top:300px!important;font-size:40px!important}
+.land #s3t2{top:370px!important;font-size:120px!important}
+.land #s3t3{top:500px!important;font-size:140px!important}
+.land #s3cup{left:1140px!important;top:250px!important;width:520px;height:560px}
+.land #s4a,.land #s4b,.land #s4c{top:390px!important;font-size:300px!important}
+.land #s5logo{top:200px!important}
+.land #s5logo svg{width:110px;height:132px}
+.land #s5logo span{font-size:140px!important}
+.land #s5t{top:420px!important;font-size:130px!important}
+.land #s5cta{top:740px!important}
 </style></head>
 <body>
 <div id="stage">
@@ -76,8 +96,10 @@ function slam(id,t,start,end,extra=''){
 // embers
 const E=[];const box=$('embers');
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let i=0;i<40;i++){const d=document.createElement('div');d.className='ember';box.appendChild(d);
-  E.push({el:d,x:rnd()*1080,sp:120+rnd()*260,off:rnd()*20,sz:4+rnd()*10,wob:rnd()*6.28})}
+const LAND=location.search.includes('land');if(LAND)document.getElementById('stage').classList.add('land');
+const W=LAND?1920:1080,H=LAND?1080:1920;
+for(let i=0;i<(LAND?50:40);i++){const d=document.createElement('div');d.className='ember';box.appendChild(d);
+  E.push({el:d,x:rnd()*W,sp:120+rnd()*260,off:rnd()*20,sz:4+rnd()*10,wob:rnd()*6.28})}
 window.render=function(t){
   // background
   let bg='#160C07';
@@ -90,10 +112,10 @@ window.render=function(t){
   if(t>=4.5&&t<4.6) $('bg').style.background='#FFE6C2';
   // embers (dark scenes only)
   const showE=!(bg!=='#160C07');
-  E.forEach(e=>{const y=1920-((t+e.off)*e.sp)%2100;
+  E.forEach(e=>{const y=H-((t+e.off)*e.sp)%(H+180);
     e.el.style.left=(e.x+Math.sin(t*2+e.wob)*30)+'px';e.el.style.top=y+'px';
     e.el.style.width=e.el.style.height=e.sz+'px';
-    e.el.style.opacity=showE?(0.25+0.5*Math.abs(Math.sin(t*3+e.wob)))*(y/1920):0;});
+    e.el.style.opacity=showE?(0.25+0.5*Math.abs(Math.sin(t*3+e.wob)))*(y/H):0;});
   // S1
   slam('s1a',t,0.15,3.0); slam('s1b',t,0.5,3.0); slam('s1c',t,1.0,3.0);
   const shake=t>1.9&&t<2.6?Math.sin(t*90)*8:0;
