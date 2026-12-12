@@ -1,0 +1,145 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:#160C07}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#160C07;color:#F5EADC;font-family:Inter,sans-serif}
+.a{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+.big{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1}
+.ember{position:absolute;border-radius:50%;background:#FFC36B}
+
+/* 16:9 landscape layout, enabled with ?land */
+#stage.land{width:1920px;height:1080px}
+.land #s1a{top:170px!important;font-size:150px!important}
+.land #s1b{top:325px!important;font-size:150px!important}
+.land #s1c{top:480px!important;font-size:120px!important}
+.land #s1d{top:610px!important;font-size:180px!important}
+.land #s2flame{left:735px!important;top:260px!important;width:450px;height:540px}
+.land #s2t{top:360px!important;font-size:180px!important}
+.land #s3t1,.land #s3t2,.land #s3t3{right:900px!important}
+.land #s3t1{top:300px!important;font-size:40px!important}
+.land #s3t2{top:370px!important;font-size:120px!important}
+.land #s3t3{top:500px!important;font-size:140px!important}
+.land #s3cup{left:1140px!important;top:250px!important;width:520px;height:560px}
+.land #s4a,.land #s4b,.land #s4c{top:390px!important;font-size:300px!important}
+.land #s5logo{top:200px!important}
+.land #s5logo svg{width:110px;height:132px}
+.land #s5logo span{font-size:140px!important}
+.land #s5t{top:420px!important;font-size:130px!important}
+.land #s5cta{top:740px!important}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg" style="position:absolute;inset:0"></div>
+  <div id="embers"></div>
+
+  <!-- S1 hook -->
+  <div id="s1a" class="a big" style="top:560px;font-size:190px">Most</div>
+  <div id="s1b" class="a big" style="top:760px;font-size:190px">coffee</div>
+  <div id="s1c" class="a big" style="top:960px;font-size:150px">tastes like</div>
+  <div id="s1d" class="a big" style="top:1130px;font-size:210px;color:#8A7563">nothing.</div>
+
+  <!-- S2 ignite -->
+  <svg id="s2flame" viewBox="0 0 40 48" width="700" height="840" style="position:absolute;left:190px;top:540px">
+    <path d="M20 2c4 10 16 16 16 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 5 3 8 6 9-2-8 0-16 3-22z" fill="#FF6A2B"/>
+    <path d="M20 26c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="#FFC36B"/>
+  </svg>
+  <div id="s2t" class="a big" style="top:720px;font-size:230px;color:#160C07">Meet<br>the fire.</div>
+
+  <!-- S3 cup -->
+  <div id="s3t1" class="a" style="top:300px;font-size:44px;font-weight:700;letter-spacing:8px;color:#FF6A2B">SMALL-BATCH BEANS</div>
+  <div id="s3t2" class="a big" style="top:380px;font-size:150px">Roasted over</div>
+  <div id="s3t3" class="a big" style="top:540px;font-size:170px;color:#FF6A2B">open flame.</div>
+  <svg id="s3cup" viewBox="0 0 520 560" width="780" height="840" style="position:absolute;left:150px;top:800px">
+    <g id="f1" style="transform-origin:260px 240px"><path d="M260 40c18 46 70 70 70 128 0 40-30 70-70 70s-70-30-70-70c0-30 18-48 30-66 4 22 14 36 28 40-8-36 0-82 12-102z" fill="#FF6A2B"/>
+    <path d="M262 120c10 22 36 32 36 64a36 36 0 0 1-72 0c0-20 14-34 36-64z" fill="#FFC36B"/></g>
+    <g id="f2" style="transform-origin:174px 200px"><path d="M170 110c8 22 32 34 32 60a28 28 0 0 1-56 0c0-16 10-30 24-60z" fill="#E0461A"/></g>
+    <g id="f3" style="transform-origin:356px 190px"><path d="M352 100c8 22 32 34 32 62a28 28 0 0 1-56 0c0-18 10-32 24-62z" fill="#E0461A"/></g>
+    <ellipse cx="260" cy="520" rx="230" ry="26" fill="#0D0704"/>
+    <path d="M90 260h340l-26 220a40 40 0 0 1-40 36H156a40 40 0 0 1-40-36z" fill="#F5EADC"/>
+    <path d="M430 300h22a46 46 0 0 1 0 92h-32l4-30h28a16 16 0 0 0 0-32h-26z" fill="#F5EADC"/>
+    <ellipse cx="260" cy="262" rx="170" ry="22" fill="#3B1D0E"/>
+    <rect x="112" y="360" width="296" height="62" fill="#FF6A2B"/>
+    <text x="260" y="404" text-anchor="middle" font-family="Anton" font-size="38" letter-spacing="8" fill="#160C07">BLAZE</text>
+  </svg>
+
+  <!-- S4 words -->
+  <div id="s4a" class="a big" style="top:760px;font-size:340px;color:#160C07">Bold.</div>
+  <div id="s4b" class="a big" style="top:760px;font-size:340px;color:#F5EADC">Smoky.</div>
+  <div id="s4c" class="a big" style="top:760px;font-size:300px;color:#160C07">Smooth.</div>
+
+  <!-- S5 end card -->
+  <div id="s5logo" class="a" style="top:520px;display:flex;justify-content:center;align-items:center;gap:30px">
+    <svg viewBox="0 0 40 48" width="130" height="156"><path d="M20 2c4 10 16 16 16 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 5 3 8 6 9-2-8 0-16 3-22z" fill="#FF6A2B"/><path d="M20 26c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="#FFC36B"/></svg>
+    <span class="big" style="font-size:170px;letter-spacing:20px">BLAZE</span>
+  </div>
+  <div id="s5t" class="a big" style="top:820px;font-size:150px;line-height:0.95">Light up<br>your <span style="color:#FF6A2B">morning.</span></div>
+  <div id="s5cta" class="a" style="top:1200px;display:flex;flex-direction:column;align-items:center;gap:32px">
+    <span style="display:inline-block;padding:30px 70px;border-radius:999px;background:#FF6A2B;color:#160C07;font-weight:800;font-size:48px;letter-spacing:3px">ORDER NOW</span>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const outBack=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const outCubic=x=>1-Math.pow(1-x,3);
+const inCubic=x=>x*x*x;
+function set(el,o,tf){el.style.opacity=o;el.style.transform=tf||'none';el.style.visibility=o<=0.001?'hidden':'visible'}
+// slam in: scale 1.8 -> 1 over 0.25s
+function slam(id,t,start,end,extra=''){
+  const i=p(t,start,start+0.25), o=p(t,end-0.3,end);
+  const s=1+0.8*(1-outCubic(i));
+  set($(id),i*(1-o),`translateY(${-140*inCubic(o)}px) scale(${s}) ${extra}`);
+}
+// embers
+const E=[];const box=$('embers');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const LAND=location.search.includes('land');if(LAND)document.getElementById('stage').classList.add('land');
+const W=LAND?1920:1080,H=LAND?1080:1920;
+for(let i=0;i<(LAND?50:40);i++){const d=document.createElement('div');d.className='ember';box.appendChild(d);
+  E.push({el:d,x:rnd()*W,sp:120+rnd()*260,off:rnd()*20,sz:4+rnd()*10,wob:rnd()*6.28})}
+window.render=function(t){
+  // background
+  let bg='#160C07';
+  if(t>=4.5&&t<6) bg='#FF6A2B';
+  if(t>=11.5&&t<12.5) bg='#FF6A2B';
+  else if(t>=12.5&&t<13.5) bg='#160C07';
+  else if(t>=13.5&&t<15) bg='#FFC36B';
+  $('bg').style.background=bg;
+  // flash
+  if(t>=4.5&&t<4.6) $('bg').style.background='#FFE6C2';
+  // embers (dark scenes only)
+  const showE=!(bg!=='#160C07');
+  E.forEach(e=>{const y=H-((t+e.off)*e.sp)%(H+180);
+    e.el.style.left=(e.x+Math.sin(t*2+e.wob)*30)+'px';e.el.style.top=y+'px';
+    e.el.style.width=e.el.style.height=e.sz+'px';
+    e.el.style.opacity=showE?(0.25+0.5*Math.abs(Math.sin(t*3+e.wob)))*(y/H):0;});
+  // S1
+  slam('s1a',t,0.15,3.0); slam('s1b',t,0.5,3.0); slam('s1c',t,1.0,3.0);
+  const shake=t>1.9&&t<2.6?Math.sin(t*90)*8:0;
+  slam('s1d',t,1.5,3.0,`translateX(${shake}px)`);
+  // S2 flame grows
+  {const g=p(t,3.0,4.5), o=p(t,4.5,4.7);
+   const flick=1+0.04*Math.sin(t*25);
+   set($('s2flame'),(g>0?1:0)*(1-o),`translateY(${(1-outCubic(g))*500}px) scale(${(0.1+2.4*inCubic(g))*flick})`);}
+  slam('s2t',t,4.6,6.0);
+  // S3
+  {const c=p(t,6.0,6.8), o=p(t,11.0,11.5);
+   set($('s3cup'),(c>0?1:0)*(1-o),`translateY(${(1-outBack(c))*900 - 200*inCubic(o)}px)`);
+   ['f1','f2','f3'].forEach((id,k)=>{const f=p(t,6.6+k*0.15,7.2+k*0.15);
+     $(id).style.transform=`scale(${f*(1+0.06*Math.sin(t*14+k))},${f*(1+0.1*Math.sin(t*11+k*2))})`;});}
+  slam('s3t1',t,7.0,11.5); slam('s3t2',t,7.6,11.5); slam('s3t3',t,8.3,11.5);
+  // S4 words with slow zoom
+  [['s4a',11.5,12.5],['s4b',12.5,13.5],['s4c',13.5,15]].forEach(([id,a,b])=>{
+    const i=p(t,a,a+0.18);const on=t>=a&&t<b;
+    set($(id),on?i:0,`scale(${(1.5-0.5*outCubic(i))*(1+0.06*p(t,a,b))})`);});
+  // S5
+  {const l=p(t,15,15.7);set($('s5logo'),l,`scale(${0.6+0.4*outBack(l)})`);
+   const f1=p(t,16.1,16.5);set($('s5t'),f1,`translateY(${(1-outCubic(f1))*80}px)`);
+   const f2=p(t,16.9,17.3);set($('s5cta'),f2,`translateY(${(1-outCubic(f2))*80}px) scale(${1+0.03*Math.sin(Math.max(0,t-17.3)*5)})`);}
+};
+window.render(0);
+</script>
+</body></html>

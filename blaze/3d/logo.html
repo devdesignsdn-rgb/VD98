@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#160C07}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const P = new URLSearchParams(location.search);
+const S = +(P.get('size') || 1080);
+const TRANSPARENT = P.has('transparent');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: TRANSPARENT, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(S, S);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+if (!TRANSPARENT) scene.background = new THREE.Color('#160C07');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 1000);
+camera.position.set(16, 6, 150); camera.lookAt(0, 0, 0);
+
+// --- Backdrop: soft ember glow behind the glass so refraction has something to bend
+if (!TRANSPARENT) {
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = '#160C07'; g.fillRect(0, 0, 1024, 1024);
+  const grd = g.createRadialGradient(512, 512, 10, 512, 512, 512);
+  grd.addColorStop(0, 'rgba(255,190,110,1)'); grd.addColorStop(0.22, 'rgba(255,120,50,0.85)');
+  grd.addColorStop(0.5, 'rgba(224,70,26,0.32)'); grd.addColorStop(1, 'rgba(22,12,7,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 1024);
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 16; i++) {
+    const a = rnd() * 6.28, d = 210 + rnd() * 250, x = 512 + Math.cos(a) * d, y = 512 + Math.sin(a) * d, r = 14 + rnd() * 30;
+    const bg = g.createRadialGradient(x, y, 0, x, y, r);
+    const col = i % 3 ? '255,138,60' : '255,195,107', o = 0.3 + rnd() * 0.35;
+    bg.addColorStop(0, `rgba(${col},${o})`); bg.addColorStop(0.55, `rgba(${col},${o * 0.45})`); bg.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = bg; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), new THREE.MeshBasicMaterial({ map: tex }));
+  back.position.z = -25; scene.add(back);
+}
+
+// --- Flame shapes from the logo's SVG paths
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48">
+<path id="outer" d="M20 2c4 10 16 16 16 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 5 3 8 6 9-2-8 0-16 3-22z"/>
+<path id="core" d="M20 26c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/></svg>`;
+const data = new SVGLoader().parse(svg);
+const shapesOf = (i) => SVGLoader.createShapes(data.paths[i]);
+
+function extrude(shapes, depth, bevel) {
+  const geo = new THREE.ExtrudeGeometry(shapes, {
+    depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.85,
+    bevelSegments: 16, curveSegments: 96, steps: 1,
+  });
+  geo.scale(1, -1, 1);           // SVG y points down
+  geo.translate(-20, 26, -depth / 2);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+const group = new THREE.Group(); scene.add(group);
+
+// Glass body
+const glass = new THREE.MeshPhysicalMaterial({
+  color: '#FFD9C2', transmission: 1, thickness: 4, ior: 1.42, roughness: 0.015,
+  attenuationColor: '#FF7B3D', attenuationDistance: 30, dispersion: 5,
+  clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1,
+  iridescence: 0.35, iridescenceIOR: 1.3, envMapIntensity: 2.2, side: THREE.DoubleSide,
+});
+const body = new THREE.Mesh(extrude(shapesOf(0), 7, 3.2), glass);
+group.add(body);
+
+// Glowing core inside the glass
+const coreMat = new THREE.MeshPhysicalMaterial({
+  color: '#FFB347', emissive: '#FF8A1E', emissiveIntensity: 1.25, roughness: 0.2, clearcoat: 1,
+});
+const core = new THREE.Mesh(extrude(shapesOf(1), 2.5, 1.6), coreMat);
+core.position.z = 0.2; group.add(core);
+
+// Soft point light inside the flame, so it glows from within
+const inner = new THREE.PointLight('#FF8A3C', 900, 60, 2); inner.position.set(0, -8, 0); group.add(inner);
+const key = new THREE.DirectionalLight('#FFF1E0', 3.2); key.position.set(-30, 40, 60); scene.add(key);
+const rim = new THREE.DirectionalLight('#FF6A2B', 3.0); rim.position.set(40, -10, -40); scene.add(rim);
+
+group.rotation.y = -0.28; group.rotation.x = 0.06;
+if (P.has('mask')) {
+  scene.background = new THREE.Color('#000000'); scene.environment = null;
+  scene.children.filter(o => o.isMesh).forEach(o => scene.remove(o));
+  const white = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  body.material = white; core.material = white;
+  renderer.toneMapping = THREE.NoToneMapping;
+}
+renderer.render(scene, camera);
+window.__done = true;
+</script>
+</body></html>
