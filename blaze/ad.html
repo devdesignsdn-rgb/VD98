@@ -81,13 +81,13 @@ for(let i=0;i<40;i++){const d=document.createElement('div');d.className='ember';
 window.render=function(t){
   // background
   let bg='#160C07';
-  if(t>=4.4&&t<6) bg='#FF6A2B';
-  if(t>=11.5&&t<12.65) bg='#FF6A2B';
-  else if(t>=12.65&&t<13.8) bg='#160C07';
-  else if(t>=13.8&&t<15) bg='#FFC36B';
+  if(t>=4.5&&t<6) bg='#FF6A2B';
+  if(t>=11.5&&t<12.5) bg='#FF6A2B';
+  else if(t>=12.5&&t<13.5) bg='#160C07';
+  else if(t>=13.5&&t<15) bg='#FFC36B';
   $('bg').style.background=bg;
   // flash
-  if(t>=4.4&&t<4.5) $('bg').style.background='#FFE6C2';
+  if(t>=4.5&&t<4.6) $('bg').style.background='#FFE6C2';
   // embers (dark scenes only)
   const showE=!(bg!=='#160C07');
   E.forEach(e=>{const y=1920-((t+e.off)*e.sp)%2100;
@@ -95,14 +95,14 @@ window.render=function(t){
     e.el.style.width=e.el.style.height=e.sz+'px';
     e.el.style.opacity=showE?(0.25+0.5*Math.abs(Math.sin(t*3+e.wob)))*(y/1920):0;});
   // S1
-  slam('s1a',t,0.15,3.2); slam('s1b',t,0.55,3.2); slam('s1c',t,0.95,3.2);
+  slam('s1a',t,0.15,3.0); slam('s1b',t,0.5,3.0); slam('s1c',t,1.0,3.0);
   const shake=t>1.9&&t<2.6?Math.sin(t*90)*8:0;
-  slam('s1d',t,1.5,3.2,`translateX(${shake}px)`);
+  slam('s1d',t,1.5,3.0,`translateX(${shake}px)`);
   // S2 flame grows
-  {const g=p(t,3.2,4.4), o=p(t,4.4,4.6);
+  {const g=p(t,3.0,4.5), o=p(t,4.5,4.7);
    const flick=1+0.04*Math.sin(t*25);
    set($('s2flame'),(g>0?1:0)*(1-o),`translateY(${(1-outCubic(g))*500}px) scale(${(0.1+2.4*inCubic(g))*flick})`);}
-  slam('s2t',t,4.55,6.0);
+  slam('s2t',t,4.6,6.0);
   // S3
   {const c=p(t,6.0,6.8), o=p(t,11.0,11.5);
    set($('s3cup'),(c>0?1:0)*(1-o),`translateY(${(1-outBack(c))*900 - 200*inCubic(o)}px)`);
@@ -110,7 +110,7 @@ window.render=function(t){
      $(id).style.transform=`scale(${f*(1+0.06*Math.sin(t*14+k))},${f*(1+0.1*Math.sin(t*11+k*2))})`;});}
   slam('s3t1',t,7.0,11.5); slam('s3t2',t,7.6,11.5); slam('s3t3',t,8.3,11.5);
   // S4 words with slow zoom
-  [['s4a',11.5,12.65],['s4b',12.65,13.8],['s4c',13.8,15]].forEach(([id,a,b])=>{
+  [['s4a',11.5,12.5],['s4b',12.5,13.5],['s4c',13.5,15]].forEach(([id,a,b])=>{
     const i=p(t,a,a+0.18);const on=t>=a&&t<b;
     set($(id),on?i:0,`scale(${(1.5-0.5*outCubic(i))*(1+0.06*p(t,a,b))})`);});
   // S5
