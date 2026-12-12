@@ -31,21 +31,38 @@ function spaced(g, text, x, y, sp) {           // centred text with letter-spaci
 }
 
 // ---------- textures ----------
-function bagLabel() {
+const BLENDS = {
+  spark:   { name: 'SPARK',   roast: 1, notes: 'CITRUS · HONEY · BRIGHT', accent: '#FFC36B' },
+  ember:   { name: 'EMBER',   roast: 2, notes: 'CARAMEL · COCOA · SMOOTH', accent: '#FF6A2B' },
+  inferno: { name: 'INFERNO', roast: 3, notes: 'SMOKY · DARK CHOC · BOLD', accent: '#E0461A' },
+};
+function bagLabel(o = {}) {
+  const B = BLENDS[o.blend || 'ember'], kraft = !!o.kraft;
   const c = document.createElement('canvas'); c.width = 1024; c.height = 1450; const g = c.getContext('2d');
-  g.fillStyle = ESP; g.fillRect(0, 0, 1024, 1450);
-  // fine grain
-  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.025})`; g.fillRect(Math.random() * 1024, Math.random() * 1450, 2, 2); }
-  g.textBaseline = 'alphabetic'; g.fillStyle = CREAM;
-  drawFlame(g, 512 - 130, 300, 6.5);
-  g.font = '170px Anton'; spaced(g, 'BLAZE', 512, 820, 26);
-  g.fillStyle = FLAME; g.font = '700 38px Inter'; spaced(g, 'FIRE-ROASTED COFFEE', 512, 900, 9);
-  g.strokeStyle = 'rgba(245,234,220,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(312, 980); g.lineTo(712, 980); g.stroke();
-  g.fillStyle = CREAM; g.font = '500 34px Inter'; spaced(g, 'BOLD · SMOKY · SMOOTH', 512, 1050, 5);
-  g.fillStyle = 'rgba(245,234,220,0.6)'; g.font = '500 28px Inter'; spaced(g, 'Small-batch, roasted over open flame', 512, 1110, 1);
-  // ember band at the bottom
-  const grd = g.createLinearGradient(0, 1300, 0, 1450); grd.addColorStop(0, 'rgba(224,70,26,0)'); grd.addColorStop(1, 'rgba(255,106,43,0.55)');
-  g.fillStyle = grd; g.fillRect(0, 1300, 1024, 150);
+  if (kraft) {
+    g.fillStyle = '#B98A5C'; g.fillRect(0, 0, 1024, 1450);
+    for (let i = 0; i < 26000; i++) { const l = Math.random(); g.fillStyle = l > 0.5 ? `rgba(255,240,220,${Math.random() * 0.08})` : `rgba(70,40,15,${Math.random() * 0.09})`; g.fillRect(Math.random() * 1024, Math.random() * 1450, 1 + Math.random() * 5, 1.5); }
+    // printed espresso label panel
+    g.fillStyle = ESP; g.beginPath(); g.roundRect(142, 250, 740, 960, 18); g.fill();
+  } else {
+    g.fillStyle = ESP; g.fillRect(0, 0, 1024, 1450);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.025})`; g.fillRect(Math.random() * 1024, Math.random() * 1450, 2, 2); }
+  }
+  const y0 = kraft ? 40 : 0, k = kraft ? 0.86 : 1;
+  g.textBaseline = 'alphabetic';
+  drawFlame(g, 512 - 130 * k, 250 + y0 * 2.5, 6.5 * k);
+  g.fillStyle = CREAM; g.font = `${Math.round(170 * k)}px Anton`; spaced(g, 'BLAZE', 512, 740 + y0, 26 * k);
+  g.fillStyle = B.accent; g.font = `${Math.round(84 * k)}px Anton`; spaced(g, B.name, 512, 850 + y0 * 0.6, 14 * k);
+  g.fillStyle = 'rgba(245,234,220,0.75)'; g.font = '700 30px Inter'; spaced(g, 'FIRE-ROASTED WHOLE BEAN', 512, 910 + y0 * 0.5, 7);
+  // roast meter
+  const mx = 512 - 3 * 34; g.font = '600 24px Inter'; g.fillStyle = 'rgba(245,234,220,0.6)'; spaced(g, 'ROAST', 512, 975 + y0 * 0.4, 6);
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(mx + 17 + i * 51 - 0, 1010 + y0 * 0.4, 13, 0, 7); g.fillStyle = i < B.roast + (B.roast > 1 ? B.roast - 1 : 0) ? B.accent : 'rgba(245,234,220,0.2)'; g.fill(); }
+  g.fillStyle = CREAM; g.font = '500 30px Inter'; spaced(g, B.notes, 512, 1085 + y0 * 0.3, 4);
+  g.fillStyle = 'rgba(245,234,220,0.6)'; g.font = '600 28px Inter'; spaced(g, '250 g  ·  NET WT 8.8 OZ', 512, 1150 + y0 * 0.2, 3);
+  if (!kraft) {
+    const grd = g.createLinearGradient(0, 1300, 0, 1450); grd.addColorStop(0, 'rgba(224,70,26,0)'); grd.addColorStop(1, B.accent + '99');
+    g.fillStyle = grd; g.fillRect(0, 1300, 1024, 150);
+  }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function sleeveTex() {
@@ -93,7 +110,7 @@ const rim = new THREE.DirectionalLight(dark ? '#FF7A3A' : '#FFFFFF', dark ? 2.2 
 scene.add(new THREE.HemisphereLight('#FFF4E8', '#8A6A50', dark ? 0.25 : 0.55));
 
 // ---------- coffee bag (stand-up pouch) ----------
-function makeBag() {
+function makeBag(o = {}) {
   const w = 24, h = 34, d = 9;
   const geo = new THREE.BoxGeometry(w, h, d, 48, 80, 16);
   const pos = geo.attributes.position, v = new THREE.Vector3();
@@ -109,13 +126,15 @@ function makeBag() {
     pos.setXYZ(i, v.x, v.y, v.z);
   }
   geo.computeVertexNormals();
-  const matte = new THREE.MeshPhysicalMaterial({ color: '#1A0E08', roughness: 0.62, sheen: 0.4, sheenColor: '#5A3520', clearcoat: 0.15, clearcoatRoughness: 0.6 });
-  const label = new THREE.MeshPhysicalMaterial({ map: bagLabel(), roughness: 0.55, sheen: 0.3, sheenColor: '#5A3520', clearcoat: 0.2, clearcoatRoughness: 0.5 });
+  const matte = o.kraft ? new THREE.MeshPhysicalMaterial({ color: '#A87A4E', roughness: 0.92 })
+    : new THREE.MeshPhysicalMaterial({ color: '#1A0E08', roughness: 0.62, sheen: 0.4, sheenColor: '#5A3520', clearcoat: 0.15, clearcoatRoughness: 0.6 });
+  const label = o.kraft ? new THREE.MeshPhysicalMaterial({ map: bagLabel(o), roughness: 0.88 })
+    : new THREE.MeshPhysicalMaterial({ map: bagLabel(o), roughness: 0.55, sheen: 0.3, sheenColor: '#5A3520', clearcoat: 0.2, clearcoatRoughness: 0.5 });
   const mesh = new THREE.Mesh(geo, [matte, matte, matte, matte, label, matte]);
   mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.y = h / 2;
   const grp = new THREE.Group(); grp.add(mesh);
   // tear notch line + seal ribs
-  const seal = new THREE.Mesh(new THREE.BoxGeometry(w * 0.965, 3.2, 0.9), new THREE.MeshPhysicalMaterial({ color: '#24140B', roughness: 0.45 }));
+  const seal = new THREE.Mesh(new THREE.BoxGeometry(w * 0.965, 3.2, 0.9), new THREE.MeshPhysicalMaterial({ color: o.kraft ? '#9C6F45' : '#24140B', roughness: o.kraft ? 0.9 : 0.45 }));
   seal.position.set(0, h - 1.4, 0); seal.castShadow = true; grp.add(seal);
   // degassing valve on the back-top
   const valve = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.35, 40), new THREE.MeshPhysicalMaterial({ color: '#2A1A10', roughness: 0.3 }));
@@ -175,6 +194,24 @@ if (SCENE === 'bag') {
   const cup = makeCup(); cup.rotation.y = 0.5; cup.scale.setScalar(1.7); scene.add(cup);
   addBeans(12, -11, 9, 6, 9);
   camera.position.set(6, 24, 104); camera.lookAt(0, 14, 0);
+} else if (SCENE === 'lineup') {
+  [['spark', -22, 0.32, -10], ['ember', 0, 0, 6], ['inferno', 22, -0.32, -10]].forEach(([b, x, r, z]) => {
+    const bag = makeBag({ blend: b }); bag.position.set(x, 0, z - 4); bag.rotation.y = r; scene.add(bag);
+  });
+  addBeans(30, 2, 26, 15, 7);
+  camera.fov = 26; camera.updateProjectionMatrix(); scene.fog.near = 260; scene.fog.far = 420;
+  camera.position.set(0, 36, 196); camera.lookAt(0, 19, 0);
+} else if (SCENE === 'kraft') {
+  const bag = makeBag({ kraft: true, blend: 'inferno' }); bag.rotation.y = 0.3; scene.add(bag);
+  addBeans(16, -13, 10, 6, 11);
+  camera.position.set(-8, 26, 108); camera.lookAt(0, 15, 0);
+} else if (SCENE === 'flatlay') {
+  const bag = makeBag({ blend: 'ember' }); bag.rotation.set(-Math.PI / 2, 0, 0.12); bag.position.set(-2, 0, 17); scene.add(bag);
+  bag.children[0].position.y = 17; bag.position.y = 5.2;
+  addBeans(70, 20, -8, 12, 21); addBeans(30, -20, 30, 8, 33);
+  key.position.set(-50, 90, 30);
+  camera.fov = 34; camera.updateProjectionMatrix();
+  camera.position.set(0, 140, 0.01); camera.lookAt(0, 0, 0);
 } else {
   const bag = makeBag(); bag.position.set(-8, 0, -3); bag.rotation.y = 0.28; scene.add(bag);
   const cup = makeCup(); cup.position.set(12, 0, 6); cup.rotation.y = 0.9; cup.scale.setScalar(1.15); scene.add(cup);
