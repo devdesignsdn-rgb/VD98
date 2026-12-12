@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const P = new URLSearchParams(location.search);
+const SCENE = P.get('scene') || 'hero';
+const W = 1080, H = 1350;
+const ESP = '#160C07', FLAME = '#FF6A2B', EMBER = '#E0461A', GLOW = '#FFC36B', CREAM = '#F5EADC';
+const FLAME_PATH = 'M20 2c4 10 16 16 16 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 5 3 8 6 9-2-8 0-16 3-22z';
+const CORE_PATH = 'M20 26c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z';
+
+await document.fonts.load('80px Anton'); await document.fonts.load('700 40px Inter'); await document.fonts.load('500 40px Inter');
+
+function drawFlame(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = FLAME; g.fill(new Path2D(FLAME_PATH));
+  g.fillStyle = GLOW; g.fill(new Path2D(CORE_PATH)); g.restore();
+}
+function spaced(g, text, x, y, sp) {           // centred text with letter-spacing
+  const chars = [...text]; const w = chars.reduce((a, c) => a + g.measureText(c).width, 0) + sp * (chars.length - 1);
+  let cx = x - w / 2; for (const c of chars) { g.fillText(c, cx, y); cx += g.measureText(c).width + sp; }
+}
+
+// ---------- textures ----------
+function bagLabel() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1450; const g = c.getContext('2d');
+  g.fillStyle = ESP; g.fillRect(0, 0, 1024, 1450);
+  // fine grain
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.025})`; g.fillRect(Math.random() * 1024, Math.random() * 1450, 2, 2); }
+  g.textBaseline = 'alphabetic'; g.fillStyle = CREAM;
+  drawFlame(g, 512 - 130, 300, 6.5);
+  g.font = '170px Anton'; spaced(g, 'BLAZE', 512, 820, 26);
+  g.fillStyle = FLAME; g.font = '700 38px Inter'; spaced(g, 'FIRE-ROASTED COFFEE', 512, 900, 9);
+  g.strokeStyle = 'rgba(245,234,220,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(312, 980); g.lineTo(712, 980); g.stroke();
+  g.fillStyle = CREAM; g.font = '500 34px Inter'; spaced(g, 'BOLD · SMOKY · SMOOTH', 512, 1050, 5);
+  g.fillStyle = 'rgba(245,234,220,0.6)'; g.font = '500 28px Inter'; spaced(g, 'Small-batch, roasted over open flame', 512, 1110, 1);
+  // ember band at the bottom
+  const grd = g.createLinearGradient(0, 1300, 0, 1450); grd.addColorStop(0, 'rgba(224,70,26,0)'); grd.addColorStop(1, 'rgba(255,106,43,0.55)');
+  g.fillStyle = grd; g.fillRect(0, 1300, 1024, 150);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function sleeveTex() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 400; const g = c.getContext('2d');
+  g.fillStyle = FLAME; g.fillRect(0, 0, 2048, 400);
+  const bw = 2048 / 3;
+  for (let k = 0; k < 3; k++) {
+    const cx = bw * k + bw / 2;
+    drawFlame(g, cx - 265, 120, 3.3);
+    g.fillStyle = ESP; g.font = '120px Anton'; g.textBaseline = 'middle'; spaced(g, 'BLAZE', cx + 70, 205, 14);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const dark = SCENE === 'cup';
+const BG = dark ? '#1E120B' : '#E9DCCB';
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.Fog(BG, 140, 240);
+
+// seamless floor + backdrop sweep
+const sweep = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: BG, roughness: 1 }));
+sweep.rotation.x = -Math.PI / 2; sweep.receiveShadow = true; scene.add(sweep);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), new THREE.MeshStandardMaterial({ color: BG, roughness: 1 }));
+wall.position.set(0, 100, -60); scene.add(wall);
+
+const key = new THREE.DirectionalLight('#FFF3E6', 2.6); key.position.set(-40, 70, 45); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 9; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 250 });
+scene.add(key);
+const fill = new THREE.DirectionalLight('#FFE2C8', 0.6); fill.position.set(50, 30, 40); scene.add(fill);
+const rim = new THREE.DirectionalLight(dark ? '#FF7A3A' : '#FFFFFF', dark ? 2.2 : 1.2); rim.position.set(30, 40, -50); scene.add(rim);
+scene.add(new THREE.HemisphereLight('#FFF4E8', '#8A6A50', dark ? 0.25 : 0.55));
+
+// ---------- coffee bag (stand-up pouch) ----------
+function makeBag() {
+  const w = 24, h = 34, d = 9;
+  const geo = new THREE.BoxGeometry(w, h, d, 48, 80, 16);
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const u = v.x / (w / 2), t = (v.y + h / 2) / h;          // u -1..1, t 0..1
+    let zs = 1;
+    if (t > 0.82) zs = Math.max(0.06, 1 - (t - 0.82) / 0.16);  // crimp to a flat seal at the top
+    if (t < 0.08) zs *= 1.05;                                   // gusset base
+    const pillow = 1 + 0.38 * (1 - u * u) * Math.sin(Math.PI * Math.min(1, t / 0.86));
+    v.z *= zs * pillow;
+    v.x *= 1 - 0.035 * Math.max(0, t - 0.8) / 0.2;              // slight taper into the seal
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  const matte = new THREE.MeshPhysicalMaterial({ color: '#1A0E08', roughness: 0.62, sheen: 0.4, sheenColor: '#5A3520', clearcoat: 0.15, clearcoatRoughness: 0.6 });
+  const label = new THREE.MeshPhysicalMaterial({ map: bagLabel(), roughness: 0.55, sheen: 0.3, sheenColor: '#5A3520', clearcoat: 0.2, clearcoatRoughness: 0.5 });
+  const mesh = new THREE.Mesh(geo, [matte, matte, matte, matte, label, matte]);
+  mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.y = h / 2;
+  const grp = new THREE.Group(); grp.add(mesh);
+  // tear notch line + seal ribs
+  const seal = new THREE.Mesh(new THREE.BoxGeometry(w * 0.965, 3.2, 0.9), new THREE.MeshPhysicalMaterial({ color: '#24140B', roughness: 0.45 }));
+  seal.position.set(0, h - 1.4, 0); seal.castShadow = true; grp.add(seal);
+  // degassing valve on the back-top
+  const valve = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.35, 40), new THREE.MeshPhysicalMaterial({ color: '#2A1A10', roughness: 0.3 }));
+  valve.rotation.x = Math.PI / 2; valve.position.set(0, h * 0.78, -d * 0.55); grp.add(valve);
+  return grp;
+}
+
+// ---------- takeaway cup ----------
+function makeCup() {
+  const grp = new THREE.Group();
+  const prof = []; const H0 = 17, r0 = 4.1, r1 = 5.7;
+  for (let i = 0; i <= 40; i++) { const t = i / 40; prof.push(new THREE.Vector2(r0 + (r1 - r0) * t, t * H0)); }
+  const cupGeo = new THREE.LatheGeometry(prof, 128);
+  const paper = new THREE.MeshPhysicalMaterial({ color: CREAM, roughness: 0.7, side: THREE.DoubleSide });
+  const cup = new THREE.Mesh(cupGeo, paper); cup.castShadow = true; cup.receiveShadow = true; grp.add(cup);
+  const base = new THREE.Mesh(new THREE.CircleGeometry(r0, 64), paper); base.rotation.x = -Math.PI / 2; base.position.y = 0.05; grp.add(base);
+  // sleeve
+  const sp = []; const y0 = 4.6, y1 = 11.2;
+  for (let i = 0; i <= 20; i++) { const y = y0 + (y1 - y0) * i / 20; sp.push(new THREE.Vector2(r0 + (r1 - r0) * (y / H0) + 0.18, y)); }
+  const stex = sleeveTex(); stex.wrapS = THREE.RepeatWrapping;
+  const sleeve = new THREE.Mesh(new THREE.LatheGeometry(sp, 128), new THREE.MeshPhysicalMaterial({ map: stex, roughness: 0.8, side: THREE.DoubleSide }));
+  sleeve.castShadow = true; grp.add(sleeve);
+  // lid
+  const lp = [[0, 0], [r1 + 0.35, 0], [r1 + 0.45, 0.5], [r1 + 0.3, 1.0], [r1 - 0.2, 1.15], [r1 - 0.6, 1.9], [3.2, 2.1], [0, 2.15]].map(([x, y]) => new THREE.Vector2(x, y));
+  const lid = new THREE.Mesh(new THREE.LatheGeometry(lp, 128), new THREE.MeshPhysicalMaterial({ color: '#1A0E08', roughness: 0.35, clearcoat: 0.6, side: THREE.DoubleSide }));
+  lid.position.y = H0 - 0.25; lid.castShadow = true; grp.add(lid);
+  const sip = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 1.4, 8, 16), new THREE.MeshPhysicalMaterial({ color: '#0C0604', roughness: 0.5 }));
+  sip.rotation.z = Math.PI / 2; sip.position.set(0, H0 + 1.95, 3.6); grp.add(sip);
+  return grp;
+}
+
+// ---------- beans ----------
+function addBeans(n, cx, cz, spread, seed0) {
+  let seed = seed0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#3B1F10', roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const groove = new THREE.MeshStandardMaterial({ color: '#1A0C05', roughness: 0.8 });
+  for (let i = 0; i < n; i++) {
+    const b = new THREE.Group();
+    const half = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), mat); half.scale.set(0.9, 0.55, 1.25); b.add(half);
+    const g = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 1.7, 4, 8), groove);
+    g.rotation.x = Math.PI / 2; g.position.y = 0.52; g.scale.set(1, 1, 0.4); b.add(g);
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * spread;
+    b.position.set(cx + Math.cos(a) * r, 0.5, cz + Math.sin(a) * r * 0.6);
+    b.rotation.set((rnd() - 0.5) * 0.5, rnd() * 6.28, (rnd() - 0.5) * 0.5);
+    b.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(b);
+  }
+}
+
+// ---------- compose ----------
+const camera = new THREE.PerspectiveCamera(28, W / H, 1, 600);
+if (SCENE === 'bag') {
+  const bag = makeBag(); bag.rotation.y = -0.32; scene.add(bag);
+  addBeans(14, 12, 10, 6, 5);
+  camera.position.set(10, 26, 108); camera.lookAt(0, 15, 0);
+} else if (SCENE === 'cup') {
+  const cup = makeCup(); cup.rotation.y = 0.5; cup.scale.setScalar(1.7); scene.add(cup);
+  addBeans(12, -11, 9, 6, 9);
+  camera.position.set(6, 24, 104); camera.lookAt(0, 14, 0);
+} else {
+  const bag = makeBag(); bag.position.set(-8, 0, -3); bag.rotation.y = 0.28; scene.add(bag);
+  const cup = makeCup(); cup.position.set(12, 0, 6); cup.rotation.y = 0.9; cup.scale.setScalar(1.15); scene.add(cup);
+  addBeans(22, 2, 14, 10, 3);
+  camera.position.set(2, 24, 118); camera.lookAt(1, 15, 0);
+}
+renderer.render(scene, camera);
+window.__done = true;
+</script>
+</body></html>
